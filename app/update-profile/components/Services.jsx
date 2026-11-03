@@ -1,5 +1,8 @@
 "use client";
 import axios from "axios";
+import { useRouter } from "next/navigation";
+import { handleApiError } from "../../utils/apiErrorHandler";
+const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 import {
   CheckCheck,
   Loader,
@@ -10,11 +13,11 @@ import {
   X,
   AlertCircle,
   GripVertical,
-} from "../../components/Icons";
+  Layers,
+} from "../../components/lucide-react";
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useToast } from "../../components/Toast";
-import { getTranslation } from "../../translations/update-profile";
 import {
   DndContext,
   closestCenter,
@@ -32,6 +35,7 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import AutoResizeTextarea from "./AutoResizeTextarea";
 
 // Sortable Item Wrapper
 const SortableItem = ({ id, children }) => {
@@ -59,13 +63,14 @@ const SortableItem = ({ id, children }) => {
   );
 };
 
-export default function Services({ userData, setUserDetails }) {
+export default function Services({ data, setData, content }) {
+  const router = useRouter();
   const toast = useToast();
-  const t = getTranslation(userData?.displayLanguage || "en");
+  const user = data?.user || {};
 
   // Transform to objects with local ID
   const [services, setServices] = useState(
-    (userData.services || []).map((s, i) => ({
+    (user.services || []).map((s, i) => ({
       value: s,
       localId: `id-${i}-${Math.random().toString(36).substr(2, 9)}`,
     })),
@@ -164,17 +169,31 @@ export default function Services({ userData, setUserDetails }) {
 
     setLoading(true);
     try {
-      await axios.put(`/api/proxy/users/update/services`, {
-        services: validServices,
-      });
+      await axios.put(
+        `${SERVER_URL}/api/users/update/services`,
+        {
+          services: validServices,
+        },
+        { withCredentials: true },
+      );
 
       // Update global state to reflect changes immediately without refresh
-      if (setUserDetails) {
-        setUserDetails((prev) => ({
+      if (setData) {
+        setData((prev) => ({
           ...prev,
-          services: validServices,
+          user: {
+            ...(prev?.user || {}),
+            services: validServices,
+          },
         }));
       }
+      localStorage.setItem(`data_${data?.user?.username}`, JSON.stringify({
+        ...data,
+        user: {
+          ...(data?.user || {}),
+          services: validServices,
+        },
+      }));
 
       // Sync local state with validServices maintaining IDs if possible or regen
       setServices(
@@ -187,20 +206,21 @@ export default function Services({ userData, setUserDetails }) {
         })),
       );
 
-      toast.success(t("services.savedSuccessfully"));
+      toast.success(content?.savedSuccessfully || "Saved successfully!");
     } catch (error) {
-      toast.error(t("services.errorMessage"));
+      await handleApiError({ error, defaultErrorMsg: content?.errorMessage || "Operation failed.", toast, router });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div dir={userData?.displayLanguage === "ar" ? "rtl" : "ltr"}>
+    <div dir={user?.displayLanguage === "ar" ? "rtl" : "ltr"}>
       {/* Services - Teal Style */}
       <div className="space-y-4">
-        <h3 className="text-lg font-bold text-gray-800">
-          💼 {t("services.title")}
+        <h3 className="text-base sm:text-lg font-semibold text-zinc-900 flex items-center gap-2">
+          <Layers className="w-4 h-4 text-zinc-500" strokeWidth={1.75} />
+          <span>{content?.title || "Services"}</span>
         </h3>
         <div className="bg-gradient-to-br from-teal-50 to-green-50 p-2 md:p-4 rounded-xl border border-teal-200 space-y-3">
           <DndContext
@@ -225,22 +245,21 @@ export default function Services({ userData, setUserDetails }) {
                       isDragging,
                     }) => (
                       <div
-                        className={`flex gap-0.5 sm:gap-2 items-center transition-all duration-500 rounded-lg p-0.5 sm:p-1 ${isDragging ? "bg-teal-50 scale-[1.02] shadow-lg ring-1 ring-teal-300 z-50" : movedItemIndex === index ? "bg-teal-100 ring-2 ring-teal-300" : "hover:bg-teal-50/50"}`}
+                        className={`flex gap-1.5 sm:gap-2 items-start transition-all duration-500 rounded-lg p-1 ${isDragging ? "bg-teal-50 scale-[1.02] shadow-lg ring-1 ring-teal-300 z-50" : movedItemIndex === index ? "bg-teal-100 ring-2 ring-teal-300" : "hover:bg-teal-50/50"}`}
                       >
                         {/* Draggable Grip Handle + Number */}
                         <div
                           ref={setActivatorNodeRef}
                           {...listeners}
                           {...attributes}
-                          className="flex-shrink-0 h-4 sm:h-8 px-1 sm:px-2 flex items-center justify-center gap-0.5 sm:gap-1 bg-teal-100 text-teal-700 rounded-lg border border-teal-200 shadow-sm cursor-grab active:cursor-grabbing hover:bg-teal-200 transition-colors touch-none"
+                          className="flex-shrink-0 mt-1 h-7 sm:h-8 px-1.5 sm:px-2 flex items-center justify-center gap-0.5 sm:gap-1 bg-teal-100 text-teal-700 rounded-lg border border-teal-200 shadow-sm cursor-grab active:cursor-grabbing hover:bg-teal-200 transition-colors touch-none"
                         >
-                          <GripVertical className="w-2 h-2 sm:w-3 sm:h-3 opacity-50" />
-                          <span className="font-bold text-[8px] sm:text-xs">
+                          <GripVertical className="w-2.5 h-2.5 sm:w-3 sm:h-3 opacity-50" />
+                          <span className="font-bold text-[10px] sm:text-xs">
                             {index + 1}
                           </span>
                         </div>
-                        <input
-                          type="text"
+                        <AutoResizeTextarea
                           value={serviceObj.value}
                           maxLength={150}
                           onChange={(e) =>
@@ -251,10 +270,10 @@ export default function Services({ userData, setUserDetails }) {
                               e.target.value,
                             )
                           }
-                          className="flex-1 min-w-0 px-1 py-0.5 sm:px-3 sm:py-2 text-[9px] sm:text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white transition"
+                          className="flex-1 min-w-0 px-2.5 py-2 sm:px-3 sm:py-2 text-xs sm:text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white transition"
                           placeholder={`Service ${index + 1}`}
                         />
-                        <div className="flex items-center gap-0 sm:gap-1 flex-shrink-0">
+                        <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0 mt-1">
                           <button
                             type="button"
                             onClick={() => moveItemUp(index)}
@@ -271,13 +290,14 @@ export default function Services({ userData, setUserDetails }) {
                           >
                             <ArrowDown className="w-2.5 h-2.5 sm:w-[18px] sm:h-[18px]" />
                           </button>
-                          <div className="w-px h-3 sm:h-6 bg-teal-200 mx-0.5 sm:mx-1"></div>
+                          <div className="hidden sm:block w-px h-6 bg-teal-200 mx-1"></div>
                           <button
                             type="button"
                             onClick={() => setItemToDelete(index)}
-                            className="p-0.5 sm:p-1.5 hover:bg-red-100 rounded-lg transition-colors text-red-500"
+                            aria-label={content?.delete || "Delete"}
+                            className="p-2 bg-red-50 hover:bg-red-100 border border-red-200/70 rounded-lg transition-colors text-red-600"
                           >
-                            <Trash2 className="w-2.5 h-2.5 sm:w-[18px] sm:h-[18px]" />
+                            <Trash2 className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                           </button>
                         </div>
                       </div>
@@ -298,25 +318,27 @@ export default function Services({ userData, setUserDetails }) {
             className={`w-full text-white py-2 rounded-lg flex items-center justify-center gap-2 transition-all duration-300 ${services.length >= 10 ? "bg-gray-400 cursor-not-allowed" : "bg-gradient-to-r from-teal-500 to-green-600 hover:from-teal-600 hover:to-green-700"}`}
           >
             <Plus size={18} />{" "}
-            {services.length >= 10 ? t("services.maxLimit") : t("services.addService")}
+            {services.length >= 10 ? (content?.maxLimit || "10 Max") : (content?.addService || "Add Service")}
           </button>
         </div>
       </div>
       {/* Submit Button */}
-      <div className="flex justify-end py-4 border-b-2 border-gray-200">
+      <div className="flex justify-end pt-4">
         <button
           onClick={UpServices}
           type="submit"
           disabled={loading}
-          className="bg-gradient-to-r from-teal-600 to-green-600 hover:from-teal-700 hover:to-green-700 disabled:opacity-50 text-white font-bold px-8 py-3 rounded-lg transition-all duration-300 flex items-center gap-2 transform hover:scale-105 shadow-lg"
+          className="bg-zinc-900 hover:bg-zinc-800 disabled:opacity-50 text-white font-medium px-6 py-2.5 rounded-lg transition-colors flex items-center gap-2 text-xs sm:text-sm cursor-pointer"
         >
           {loading ? (
             <>
-              <Loader size={20} className="animate-spin" />{" "}
-              {t("services.saving")}
+              <Loader size={16} className="animate-spin" />{" "}
+              {content?.saving || "Saving..."}
             </>
           ) : (
-            `💾 ${t("services.save")}`
+            <>
+              <CheckCheck size={16} /> {content?.save || "Save"}
+            </>
           )}
         </button>
       </div>
@@ -333,7 +355,7 @@ export default function Services({ userData, setUserDetails }) {
               <button
                 onClick={() => setItemToDelete(null)}
                 className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition p-1 rounded-full hover:bg-gray-100"
-                title={t("services.close") || "Close"}
+                title={content?.close || "Close"}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -346,13 +368,13 @@ export default function Services({ userData, setUserDetails }) {
                 <div className="text-gray-600 mb-6 text-base leading-relaxed">
                   <div className="flex flex-col gap-2">
                     <span className="font-semibold text-gray-800">
-                      {t("services.deleteConfirm") ||
+                      {content?.deleteConfirm ||
                         "Are you sure you want to delete this service?"}
                     </span>
                     <span className="font-bold text-black border-t pt-2 mt-1 break-all">
                       "
                       {services[itemToDelete]?.value ||
-                        t("services.thisService") ||
+                        content?.thisService ||
                         "this service"}
                       "
                     </span>
@@ -365,14 +387,14 @@ export default function Services({ userData, setUserDetails }) {
                   onClick={() => setItemToDelete(null)}
                   className="flex-1 px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold rounded-lg transition-all duration-200"
                 >
-                  {t("services.cancel") || "Cancel"}
+                  {content?.cancel || "Cancel"}
                 </button>
                 <button
                   onClick={confirmDelete}
                   className="flex-1 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg shadow-md transition duration-200 flex items-center justify-center gap-2"
                 >
                   <Trash2 size={18} />
-                  <span>{t("services.delete") || "Delete"}</span>
+                  <span>{content?.delete || "Delete"}</span>
                 </button>
               </div>
             </div>

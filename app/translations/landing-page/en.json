@@ -1,87 +1,91 @@
 {
-    "navbar": {
-        "features": "Features",
-        "showcase": "Showcase",
-        "pricing": "Pricing",
-        "auth": {
-            "signIn": "Sign In",
-            "signInWithGoogle": "Sign in with Google",
-            "getStarted": "Get Started",
-            "updateProfile": "Update Profile",
-            "businessLinks": "Business Links",
-            "support": "Support",
-            "signOut": "Sign Out",
-            "customDomain": "Custom Domain",
-            "payment": "Payment"
-        }
-    },
-    "hero": {
-        "title_part1": "Your Portfolio,",
-        "title_part2": "Elevated",
-        "description": "Build a professional portfolio in just 5 minutes—no coding required. Showcase your skills, experience, and projects in one beautiful portfolio that helps recruiters quickly understand your profile and increase your chances of landing your next job or freelance opportunity.",
-        "free_trial": "Free 30-day trial",
-        "start_building": "Start Building",
-        "watch_demo": "Watch Demo"
-    },
-    "features": {
-        "title": "Why Choose DGT Portfolio",
-        "subtitle": "Create a professional portfolio, showcase your skills, and stand out to recruiters — all without coding.",
-        "items": [
-            {
-                "title": "Build Without Coding",
-                "description": "Create a professional portfolio in minutes without writing a single line of code."
-            },
-            {
-                "title": "Your Own Portfolio Link",
-                "description": "Get a personalized subdomain like <strong>yourname.mylio.site</strong> and share it anywhere."
-            },
-            {
-                "title": "Professional QR Code",
-                "description": "Generate a QR code for your portfolio and share it instantly online or offline."
-            },
-            {
-                "title": "Modern Portfolio Themes",
-                "description": "Choose from beautifully designed themes that match your personal brand."
-            },
-            {
-                "title": "Share Anywhere",
-                "description": "Send your portfolio with a single link on social media, email, or job applications."
-            },
-            {
-                "title": "Fast & SEO Optimized",
-                "description": "Load quickly and help your portfolio get discovered by search engines."
-            }
-        ]
-    },
-    "pricing": {
-        "title": "One Payment. Lifetime Portfolio.",
-        "subtitle": "Create your professional portfolio, generate your CV, and stay online forever — with no subscriptions or recurring fees.",
-        "recommended": "Best Value",
-        "lifetime": {
-            "name": "Lifetime Plan",
-            "description": "Build your portfolio once and keep it online forever.",
-            "period": "pay once"
-        },
-        "cta": "Unlock Lifetime Access",
-        "whatsIncluded": "What's included",
-        "noFees": "No subscription • No monthly fees • Yours forever",
-        "features": [
-            "Lifetime access — one payment only",
-            "Professional portfolio website",
-            "Built-in CV generator",
-            "Custom portfolio subdomain",
-            "SEO optimized for visibility",
-            "Multiple modern themes",
-            "All future updates included",
-            "Priority customer support"
-        ]
-    },
-    "cta": {
-        "title": "Ready to Showcase Your Talent?",
-        "subtitle": "Join thousands of creators building their dream portfolios today",
-        "button": "Create Your Portfolio"
-    },
-    "footer": {
-        "rights": "All rights reserved."
+  "navbar": {
+    "features": "Features",
+    "showcase": "Showcase",
+    "pricing": "Pricing",
+    "auth": {
+      "signIn": "Sign In",
+      "signInWithGoogle": "Sign in with Google",
+      "getStarted": "Get Started",
+      "updateProfile": "Update Profile",
+      "businessLinks": "Business Links",
+      "support": "Support",
+      "signOut": "Sign Out",
+      "customDomain": "Custom Domain",
+      "payment": "Payment",
+      "register": "Register"
     }
+  },
+  "hero": {
+    "title_part1": "Your Professional",
+    "title_part2": "Portfolio Website",
+    "description": "Build your professional portfolio website in minutes, no coding or design skills required. Pick a ready-made template, add your projects, internships, experience, skills, and achievements, and share one link with a built-in PDF resume and QR code.",
+    "free_trial": "Free 7-day trial",
+    "start_building": "Start Building",
+    "watch_demo": "Watch Demo",
+    "lifetime_offer": "Then $19 one-time • No subscription"
+  },
+  "features": {
+    "title": "Why Choose myliosite",
+    "subtitle": "Create a professional portfolio, showcase your skills, and stand out to recruiters, all without coding.",
+    "items": [
+      {
+        "title": "42 Ready-Made Templates",
+        "description": "Pick a modern ready-made template with multiple color styles and add your details, no coding or design skills required."
+      },
+      {
+        "title": "Your Own Website Link",
+        "description": "Get a personalized link with your name like <strong>yourname.mylio.site</strong> ready to share in minutes."
+      },
+      {
+        "title": "Direct PDF Resume Download",
+        "description": "Visitors, recruiters, and clients can download your clean PDF resume directly from your portfolio in one click."
+      },
+      {
+        "title": "QR Code for Your Resume",
+        "description": "Generate an instant QR code for your website and add it to your CV, business card, or presentations."
+      },
+      {
+        "title": "Share Everywhere Easily",
+        "description": "Add your link effortlessly to your LinkedIn profile, Instagram bio, email signature, or job and internship applications."
+      },
+      {
+        "title": "All Achievements in One Place",
+        "description": "Showcase your university projects, internships, work experience, skills, and certificates in one fast, SEO-optimized website."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "One Payment. Lifetime Portfolio.",
+    "subtitle": "Create your professional portfolio, generate your CV, and stay online forever, with no subscriptions or recurring fees.",
+    "recommended": "Best Value",
+    "lifetime": {
+      "name": "Lifetime Plan",
+      "description": "Build your portfolio once and keep it online forever.",
+      "period": "pay once"
+    },
+    "cta": "Unlock Lifetime Access",
+    "whatsIncluded": "What's included",
+    "noFees": "No subscription • No monthly fees • Yours forever",
+    "features": [
+      "42 professional templates × 14 colors each",
+      "8 PDF CV templates (ATS + creative styles)",
+      "Personal link with your name (yourname.mylio.site)",
+      "Instant downloadable QR code for your resume",
+      "18 display languages with full RTL support",
+      "Unlimited edits, theme switches & section order",
+      "All social & business links in one place",
+      "SEO optimized to stand out on Google",
+      "One-time payment, zero monthly subscriptions",
+      "All future templates, updates & priority support"
+    ]
+  },
+  "cta": {
+    "title": "Ready to Launch Your Professional Portfolio?",
+    "subtitle": "Join professionals showcasing their skills, projects, and career online",
+    "button": "Build Your Professional Portfolio"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
 }

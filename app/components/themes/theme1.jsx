@@ -1,534 +1,1216 @@
-"use client"
-import { useState, useEffect, useMemo } from "react"
+"use client";
+import { useState, useEffect } from "react";
 import {
   Mail,
   Phone,
   MapPin,
   Globe,
   Briefcase,
-  FileDown,
-  Loader,
   Award,
   Menu,
   X,
   ArrowUp,
+  ArrowUpRight,
   User,
-} from "../Icons"
-import QrcodeProfile from "../portfolio/QrcodeProfile"
-import UserLinks from "../portfolio/UserLinks"
-import Image from "next/image"
-import Link from "next/link"
-import { getTranslation } from "../../translations/portfolio"
-import ImageModal from "../portfolio/ImageModal"
-import DownloadResume from "../downloadcv/DownloadResume"
+  Layers,
+  Code2,
+  Wrench,
+  GraduationCap,
+  Languages as LanguagesIcon,
+} from "../lucide-react";
+import QrcodeProfile from "../portfolio/QrcodeProfile";
+import Image from "next/image";
+import Link from "next/link";
+import { getTranslation } from "../../translations/portfolio";
+import ImageModal from "../portfolio/ImageModal";
+import DownloadResume from "../downloadcv/DownloadResume";
 
-export default function Theme1({ userDetails, userLinks, bgcolor }) {
-  const t = getTranslation(userDetails?.displayLanguage || 'en')
+export const THEME1_PALETTES = {
+  1: {
+    isLight: false,
+    bg: "#081318",
+    surface: "#0E1E26",
+    surfaceHover: "#132731",
+    border: "rgba(255, 255, 255, 0.10)",
+    accent: "#2DD4BF",
+    accentSoft: "rgba(45, 212, 191, 0.12)",
+    accentBorder: "rgba(45, 212, 191, 0.30)",
+    textPrimary: "#F8FAFC",
+    textSecondary: "#CBD5E1",
+    textMuted: "#94A3B8",
+    btnBg: "#2DD4BF",
+    btnText: "#042024",
+    navBg: "rgba(8, 19, 24, 0.82)",
+    glow: "rgba(45, 212, 191, 0.16)",
+  },
+  25: {
+    isLight: false,
+    bg: "#100A1D",
+    surface: "#18102B",
+    surfaceHover: "#21163A",
+    border: "rgba(255, 255, 255, 0.10)",
+    accent: "#A78BFA",
+    accentSoft: "rgba(167, 139, 250, 0.14)",
+    accentBorder: "rgba(167, 139, 250, 0.32)",
+    textPrimary: "#FAF5FF",
+    textSecondary: "#DDD6FE",
+    textMuted: "#A5A0BD",
+    btnBg: "#A78BFA",
+    btnText: "#130924",
+    navBg: "rgba(16, 10, 29, 0.82)",
+    glow: "rgba(167, 139, 250, 0.18)",
+  },
+  26: {
+    isLight: false,
+    bg: "#071511",
+    surface: "#0D221C",
+    surfaceHover: "#122E26",
+    border: "rgba(255, 255, 255, 0.10)",
+    accent: "#34D399",
+    accentSoft: "rgba(52, 211, 153, 0.13)",
+    accentBorder: "rgba(52, 211, 153, 0.30)",
+    textPrimary: "#ECFDF5",
+    textSecondary: "#C6E8DC",
+    textMuted: "#8BB5A7",
+    btnBg: "#34D399",
+    btnText: "#041A13",
+    navBg: "rgba(7, 21, 17, 0.82)",
+    glow: "rgba(52, 211, 153, 0.16)",
+  },
+  27: {
+    isLight: false,
+    bg: "#170A10",
+    surface: "#231019",
+    surfaceHover: "#2E1521",
+    border: "rgba(255, 255, 255, 0.10)",
+    accent: "#FB7185",
+    accentSoft: "rgba(251, 113, 133, 0.14)",
+    accentBorder: "rgba(251, 113, 133, 0.32)",
+    textPrimary: "#FFF1F2",
+    textSecondary: "#E7CDD2",
+    textMuted: "#B8939B",
+    btnBg: "#FB7185",
+    btnText: "#23070D",
+    navBg: "rgba(23, 10, 16, 0.82)",
+    glow: "rgba(251, 113, 133, 0.18)",
+  },
+  84: {
+    isLight: false,
+    bg: "#071122",
+    surface: "#0E1C35",
+    surfaceHover: "#142646",
+    border: "rgba(255, 255, 255, 0.10)",
+    accent: "#38BDF8",
+    accentSoft: "rgba(56, 189, 248, 0.14)",
+    accentBorder: "rgba(56, 189, 248, 0.32)",
+    textPrimary: "#F0F9FF",
+    textSecondary: "#CBD9EC",
+    textMuted: "#8EA4C2",
+    btnBg: "#38BDF8",
+    btnText: "#04162B",
+    navBg: "rgba(7, 17, 34, 0.82)",
+    glow: "rgba(56, 189, 248, 0.17)",
+  },
+  85: {
+    isLight: false,
+    bg: "#140E0A",
+    surface: "#201711",
+    surfaceHover: "#2B1F17",
+    border: "rgba(255, 255, 255, 0.10)",
+    accent: "#F59E0B",
+    accentSoft: "rgba(245, 158, 11, 0.14)",
+    accentBorder: "rgba(245, 158, 11, 0.32)",
+    textPrimary: "#FFFBEB",
+    textSecondary: "#E5D7C6",
+    textMuted: "#B09D89",
+    btnBg: "#F59E0B",
+    btnText: "#1C1005",
+    navBg: "rgba(20, 14, 10, 0.82)",
+    glow: "rgba(245, 158, 11, 0.16)",
+  },
+  86: {
+    isLight: true,
+    bg: "#F8F8F6",
+    surface: "#FFFFFF",
+    surfaceHover: "#F3F4F2",
+    border: "#E4E4E0",
+    accent: "#0F766E",
+    accentSoft: "#F0FDFA",
+    accentBorder: "#99F6E4",
+    textPrimary: "#111827",
+    textSecondary: "#374151",
+    textMuted: "#6B7280",
+    btnBg: "#111827",
+    btnText: "#FFFFFF",
+    navBg: "rgba(248, 248, 246, 0.88)",
+    glow: "rgba(15, 118, 110, 0.08)",
+  },
+  87: {
+    isLight: true,
+    bg: "#F5F6FA",
+    surface: "#FFFFFF",
+    surfaceHover: "#F1F3F9",
+    border: "#E2E5F0",
+    accent: "#4F46E5",
+    accentSoft: "#EEF2FF",
+    accentBorder: "#C7D2FE",
+    textPrimary: "#0F172A",
+    textSecondary: "#334155",
+    textMuted: "#64748B",
+    btnBg: "#0F172A",
+    btnText: "#FFFFFF",
+    navBg: "rgba(245, 246, 250, 0.88)",
+    glow: "rgba(79, 70, 229, 0.08)",
+  },
+  337: {
+    isLight: false,
+    bg: "#09090B",
+    surface: "#141417",
+    surfaceHover: "#1E1E22",
+    border: "rgba(255, 255, 255, 0.12)",
+    accent: "#E4E4E7",
+    accentSoft: "rgba(228, 228, 231, 0.12)",
+    accentBorder: "rgba(228, 228, 231, 0.30)",
+    textPrimary: "#FAFAFA",
+    textSecondary: "#D4D4D8",
+    textMuted: "#A1A1AA",
+    btnBg: "#FAFAFA",
+    btnText: "#09090B",
+    navBg: "rgba(9, 9, 11, 0.86)",
+    glow: "rgba(228, 228, 231, 0.10)",
+  },
+  338: {
+    isLight: false,
+    bg: "#170909",
+    surface: "#241010",
+    surfaceHover: "#2F1515",
+    border: "rgba(255, 255, 255, 0.10)",
+    accent: "#EF4444",
+    accentSoft: "rgba(239, 68, 68, 0.15)",
+    accentBorder: "rgba(239, 68, 68, 0.34)",
+    textPrimary: "#FEF2F2",
+    textSecondary: "#FECACA",
+    textMuted: "#C99898",
+    btnBg: "#EF4444",
+    btnText: "#FFFFFF",
+    navBg: "rgba(23, 9, 9, 0.84)",
+    glow: "rgba(239, 68, 68, 0.18)",
+  },
+  339: {
+    isLight: false,
+    bg: "#0B1107",
+    surface: "#141F0D",
+    surfaceHover: "#1C2B12",
+    border: "rgba(255, 255, 255, 0.10)",
+    accent: "#A3E635",
+    accentSoft: "rgba(163, 230, 53, 0.14)",
+    accentBorder: "rgba(163, 230, 53, 0.32)",
+    textPrimary: "#F7FEE7",
+    textSecondary: "#D9F99D",
+    textMuted: "#9AB876",
+    btnBg: "#A3E635",
+    btnText: "#0B1107",
+    navBg: "rgba(11, 17, 7, 0.84)",
+    glow: "rgba(163, 230, 53, 0.16)",
+  },
+  340: {
+    isLight: true,
+    bg: "#FDF2F8",
+    surface: "#FFFFFF",
+    surfaceHover: "#FCE7F3",
+    border: "#F5D0E4",
+    accent: "#DB2777",
+    accentSoft: "#FCE7F3",
+    accentBorder: "#F9A8D4",
+    textPrimary: "#2A0A1B",
+    textSecondary: "#5A2140",
+    textMuted: "#8F5373",
+    btnBg: "#DB2777",
+    btnText: "#FFFFFF",
+    navBg: "rgba(253, 242, 248, 0.90)",
+    glow: "rgba(219, 39, 119, 0.08)",
+  },
+  341: {
+    isLight: true,
+    bg: "#FAF6F0",
+    surface: "#FFFFFF",
+    surfaceHover: "#F3ECE1",
+    border: "#E6DAC9",
+    accent: "#B45309",
+    accentSoft: "#FEF3C7",
+    accentBorder: "#FCD34D",
+    textPrimary: "#1C140B",
+    textSecondary: "#4B3B2A",
+    textMuted: "#826F5B",
+    btnBg: "#1C140B",
+    btnText: "#FFFFFF",
+    navBg: "rgba(250, 246, 240, 0.90)",
+    glow: "rgba(180, 83, 9, 0.08)",
+  },
+  342: {
+    isLight: true,
+    bg: "#F0F9FF",
+    surface: "#FFFFFF",
+    surfaceHover: "#E0F2FE",
+    border: "#BAE6FD",
+    accent: "#0284C7",
+    accentSoft: "#E0F2FE",
+    accentBorder: "#7DD3FC",
+    textPrimary: "#0C2336",
+    textSecondary: "#2B4F6B",
+    textMuted: "#5A7E99",
+    btnBg: "#0284C7",
+    btnText: "#FFFFFF",
+    navBg: "rgba(240, 249, 255, 0.90)",
+    glow: "rgba(2, 132, 199, 0.08)",
+  },
+};
+
+function splitLabelValue(str) {
+  if (typeof str !== "string") return { title: "", body: "" };
+  const idx = str.indexOf(":");
+  if (idx > 0 && idx < 45) {
+    return {
+      title: str.slice(0, idx).trim(),
+      body: str.slice(idx + 1).trim(),
+    };
+  }
+  return { title: "", body: str };
+}
+
+export default function Theme1({
+  userDetails,
+  themeId = 1,
+  themeBg,
+  content: propContent,
+  t: propT,
+}) {
+  const [content, setContent] = useState(
+    propContent || (typeof propT === "object" ? propT : {})
+  );
   const [showQR, setShowQR] = useState(false);
-  const [showUserLinks, setShowUserLinks] = useState(false);
-  const [expanded, setExpanded] = useState(false);
+  const [expandedProjects, setExpandedProjects] = useState({});
   const [selectedImage, setSelectedImage] = useState(null);
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
-    };
+  const p = THEME1_PALETTES[Number(themeId)] || {
+    ...THEME1_PALETTES[1],
+    ...(themeBg ? { bg: themeBg } : {}),
+  };
 
+  const isAr = userDetails?.displayLanguage === "ar";
+
+  useEffect(() => {
+    if (propContent) {
+      setContent(propContent);
+      return;
+    }
+    if (typeof propT === "object" && propT) {
+      setContent(propT);
+      return;
+    }
+    getTranslation(userDetails?.displayLanguage || "en").then((dict) =>
+      setContent(dict || {})
+    );
+  }, [userDetails?.displayLanguage, propContent, propT]);
+
+  useEffect(() => {
+    const handleScroll = () => setShowScrollTop(window.scrollY > 320);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+  const scrollToSection = (id) => {
+    setIsNavOpen(false);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const activeSectionsCount = [
-    userDetails?.services,
-    userDetails?.experience,
-    userDetails?.skills,
-    userDetails?.projects,
-    userDetails?.education,
-    userDetails?.certificates,
-    userDetails?.languages
-  ].filter(section => section && section.length > 0).length;
+  const sectionOrder =
+    userDetails?.sectionOrder && userDetails.sectionOrder.length > 0
+      ? userDetails.sectionOrder
+      : [
+          "services",
+          "experience",
+          "projects",
+          "skills",
+          "education",
+          "certificates",
+          "languages",
+        ];
 
+  const navMeta = {
+    services: {
+      label: content?.services || "Services",
+      icon: Layers,
+      active: (userDetails?.services?.length || 0) > 0,
+    },
+    experience: {
+      label: content?.workExperience || "Experience",
+      icon: Briefcase,
+      active: (userDetails?.experience?.length || 0) > 0,
+    },
+    projects: {
+      label: content?.projects || "Projects",
+      icon: Code2,
+      active: (userDetails?.projects?.length || 0) > 0,
+    },
+    skills: {
+      label: content?.skills || "Skills",
+      icon: Wrench,
+      active: (userDetails?.skills?.length || 0) > 0,
+    },
+    education: {
+      label: content?.education || "Education",
+      icon: GraduationCap,
+      active: (userDetails?.education?.length || 0) > 0,
+    },
+    certificates: {
+      label: content?.certificates || "Certificates",
+      icon: Award,
+      active: (userDetails?.certificates?.length || 0) > 0,
+    },
+    languages: {
+      label: content?.languages || "Languages",
+      icon: LanguagesIcon,
+      active: (userDetails?.languages?.length || 0) > 0,
+    },
+  };
 
+  const activeNavItems = sectionOrder
+    .filter((id) => navMeta[id]?.active)
+    .map((id) => ({ id, ...navMeta[id] }));
+
+  const socialItems = userDetails?.socials
+    ? [
+        { name: "LinkedIn", url: userDetails.socials.linkedin, icon: "/icons/linkedin.svg" },
+        { name: "GitHub", url: userDetails.socials.github, icon: "/icons/github.svg" },
+        { name: "X", url: userDetails.socials.twitter, icon: "/icons/twitter.svg" },
+        { name: "Instagram", url: userDetails.socials.instagram, icon: "/icons/instagram.svg" },
+        { name: "WhatsApp", url: userDetails.socials.whatsapp, icon: "/icons/whatsapp.svg" },
+        { name: "YouTube", url: userDetails.socials.youtube, icon: "/icons/youtube.svg" },
+        { name: "Telegram", url: userDetails.socials.telegram, icon: "/icons/telegram.svg" },
+        { name: "Facebook", url: userDetails.socials.facebook, icon: "/icons/facebook.svg" },
+        { name: "TikTok", url: userDetails.socials.tiktok, icon: "/icons/tiktok.svg" },
+        { name: "Reddit", url: userDetails.socials.reddit, icon: "/icons/reddit.svg" },
+        { name: "Twitch", url: userDetails.socials.twitch, icon: "/icons/twitch.svg" },
+        { name: "Snapchat", url: userDetails.socials.snapchat, icon: "/icons/snapchat.svg" },
+      ].filter((item) => item.url)
+    : [];
+
+  let sectionNum = 0;
+  const nextSectionNum = () => {
+    sectionNum += 1;
+    return String(sectionNum).padStart(2, "0");
+  };
+
+  const renderSectionHeader = (title, IconComp) => {
+    const num = nextSectionNum();
+    return (
+      <div
+        className="flex items-center justify-between gap-4 pb-4 mb-7 border-b"
+        style={{ borderColor: p.border }}
+      >
+        <div className="flex items-center gap-3">
+          <span
+            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border"
+            style={{
+              backgroundColor: p.accentSoft,
+              borderColor: p.accentBorder,
+              color: p.accent,
+            }}
+          >
+            <IconComp className="w-4 h-4" strokeWidth={1.8} />
+          </span>
+          <h3
+            className="text-xl sm:text-2xl font-bold tracking-tight"
+            style={{ color: p.textPrimary }}
+          >
+            {title}
+          </h3>
+        </div>
+        <span
+          className="text-xs font-semibold tracking-widest tabular-nums"
+          style={{ color: p.textMuted }}
+        >
+          {num}
+        </span>
+      </div>
+    );
+  };
 
   return (
     <div
-      className="b min-h-screen relative overflow-hidden "
-      style={{ backgroundColor: bgcolor || userDetails?.bgcolorp || "#OA3C4D" }}
-      dir={userDetails?.displayLanguage === 'ar' ? 'rtl' : 'ltr'}
+      className="min-h-screen relative overflow-x-clip"
+      style={{ backgroundColor: p.bg, color: p.textPrimary }}
+      dir={isAr ? "rtl" : "ltr"}
     >
+      <ImageModal
+        isOpen={!!selectedImage}
+        onClose={() => setSelectedImage(null)}
+        imageSrc={selectedImage}
+      />
 
-      <div className="">
-        <ImageModal
-          isOpen={!!selectedImage}
-          onClose={() => setSelectedImage(null)}
-          imageSrc={selectedImage}
+      {/* Subtle Ambient Top Glow */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden">
+        <div
+          className="absolute -top-32 start-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full blur-[130px]"
+          style={{ backgroundColor: p.glow }}
         />
-        {/* Animated background */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
-        </div>
+      </div>
 
-
-
-        {/* Full Screen Overlay Navigation */}
-        <div className={`fixed inset-0 z-50 bg-gray-900/95 backdrop-blur-3xl transition-all duration-500 overflow-y-auto ${isNavOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
-          <div className="min-h-screen flex flex-col justify-center items-center p-4 md:p-8 relative">
-            <button
-              onClick={() => setIsNavOpen(false)}
-              className="absolute top-6 right-6 md:top-10 md:right-10 p-3 bg-white/5 hover:bg-white/10 rounded-full text-white/70 hover:text-white transition-all duration-300 border border-white/10"
+      {/* Sticky Top Header */}
+      <header
+        className="sticky top-0 z-40 backdrop-blur-xl border-b"
+        style={{ backgroundColor: p.navBg, borderColor: p.border }}
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <Link
+            href="https://mylio.site"
+            className="flex items-center gap-2.5 min-w-0 group"
+          >
+            <span
+              className="w-2.5 h-2.5 rounded-full shrink-0"
+              style={{ backgroundColor: p.accent }}
+            />
+            <span
+              className="font-bold text-base sm:text-lg tracking-tight truncate"
+              style={{ color: p.textPrimary }}
             >
-              <X size={28} />
-            </button>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 w-full max-w-5xl mx-auto">
-              {[
-                { id: "services", label: t('services'), icon: "💼", condition: userDetails?.services?.length > 0 },
-                { id: "experience", label: t('workExperience'), icon: "⭐", condition: userDetails?.experience?.length > 0 },
-                { id: "skills", label: t('skills'), icon: "💡", condition: userDetails?.skills?.length > 0 },
-                { id: "projects", label: t('projects'), icon: "📁", condition: userDetails?.projects?.length > 0 },
-                { id: "education", label: t('education'), icon: "🎓", condition: userDetails?.education?.length > 0 },
-                { id: "certificates", label: t('certificates'), icon: "📜", condition: userDetails?.certificates?.length > 0 },
-                { id: "languages", label: t('languages'), icon: "🌍", condition: userDetails?.languages?.length > 0 },
-              ]
-                .filter(tab => tab.condition)
-                .map((tab, index) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => {
-                      setIsNavOpen(false);
-                      const element = document.getElementById(tab.id);
-                      if (element) {
-                        setTimeout(() => {
-                          element.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }, 100);
-                      }
-                    }}
-                    className={`group relative flex flex-col items-center justify-center p-6 md:p-8 gap-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:border-white/20
-                    ${isNavOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}
-                  `}
-                    style={{ transitionDelay: `${index * 50}ms` }}
-                  >
-                    <span className="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">{tab.icon}</span>
-                    <span className="text-base md:text-lg font-medium text-white/80 group-hover:text-white transition-colors">{tab.label}</span>
-                  </button>
-                ))}
+              {userDetails?.fullname || content?.portfolio || "Portfolio"}
+            </span>
+          </Link>
+
+          {/* Desktop Section Anchor Nav */}
+          <nav className="hidden lg:flex items-center gap-1">
+            {activeNavItems.slice(0, 5).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="px-3 py-1.5 rounded-lg text-xs font-medium transition-opacity hover:opacity-100 opacity-75 cursor-pointer"
+                style={{ color: p.textSecondary }}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <DownloadResume
+              userDetails={userDetails}
+              style={{ backgroundColor: p.btnBg, color: p.btnText }}
+              className="font-semibold text-xs sm:text-sm px-2.5 sm:px-3.5 py-2 rounded-xl transition-opacity hover:opacity-90 flex items-center gap-1.5 cursor-pointer shadow-sm"
+            />
+            <div
+              onClick={() => setShowQR(true)}
+              style={{
+                backgroundColor: p.accentSoft,
+                borderColor: p.accentBorder,
+                color: p.accent,
+              }}
+              className="flex items-center justify-center p-1 rounded-xl border cursor-pointer hover:opacity-85 transition"
+            >
+              <QrcodeProfile
+                userDetails={userDetails}
+                className="border-none hover:bg-transparent"
+                accentColor={p.accent}
+                isOpen={showQR}
+                onClose={() => setShowQR(false)}
+                content={content}
+              />
             </div>
-
-
+            {activeNavItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setIsNavOpen((v) => !v)}
+                aria-label="Toggle Menu"
+                style={{
+                  backgroundColor: p.surface,
+                  borderColor: p.border,
+                  color: p.textPrimary,
+                }}
+                className="lg:hidden p-2 rounded-xl border transition hover:opacity-85 cursor-pointer"
+              >
+                {isNavOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Artistic Side Navigation */}
-        <div className="hidden">
-          {[
-            { id: "services", label: t('services'), icon: "💼", condition: userDetails?.services?.length > 0 },
-            { id: "experience", label: t('workExperience'), icon: "⭐", condition: userDetails?.experience?.length > 0 },
-            { id: "skills", label: t('skills'), icon: "💡", condition: userDetails?.skills?.length > 0 },
-            { id: "projects", label: t('projects'), icon: "📁", condition: userDetails?.projects?.length > 0 },
-            { id: "education", label: t('education'), icon: "🎓", condition: userDetails?.education?.length > 0 },
-            { id: "certificates", label: t('certificates'), icon: <Award size={18} />, condition: userDetails?.certificates?.length > 0 },
-            { id: "languages", label: t('languages'), icon: "🌍", condition: userDetails?.languages?.length > 0 },
-          ]
-            .filter(tab => tab.condition)
-            .map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  const element = document.getElementById(tab.id);
-                  if (element) {
-                    element.scrollIntoView({ behavior: "smooth", block: "center" });
-                  }
-                }}
-                className="group relative flex items-center justify-center w-10 h-10 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/20 hover:scale-110 transition-all duration-300"
-              >
-                <span className="text-white/70 group-hover:text-white transition-colors text-sm">{tab.icon}</span>
-
-                {/* Tooltip Label */}
-                <span className="absolute right-12 px-3 py-1 bg-black/60 backdrop-blur-md rounded-lg text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">
-                  {tab.label}
-                </span>
-              </button>
-            ))}
-        </div>
-
-        {/* Main content */}
-        <div className="relative z-10 ">
-          {/* Header section */}
-          <section className="md:pt-8 pt-4 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto">
-              {/* Top toolbar */}
-              <div className="flex md:flex-row flex-col gap-4 mb-5 justify-between items-center md:mb-10">
-                <h1 className="text-white text-2xl font-bold cursor-pointer">
-                  <Link href={"https://mylio.site"}>{t('portfolio')}</Link>
-                </h1>
-                <div className="flex gap-3">
-                  {/* // Download CV */}
-                  <DownloadResume userDetails={userDetails} className="text-white bg-white/10 hover:bg-white/20 font-bold px-5 py-3 rounded-lg transition-all duration-300 flex items-center gap-2 transform hover:scale-105 shadow-lg" />
-                  {/* // Qrcode */}
-                  <div
-                    onClick={() => setShowQR(true)}
-                    className="flex items-center gap-2 px-2 cursor-pointer bg-white/10 hover:bg-white/20 rounded-lg text-white transition-all duration-300 backdrop-blur-md border border-white/10"
+        {/* Clean Compact Mobile Dropdown Menu */}
+        {isNavOpen && activeNavItems.length > 0 && (
+          <div
+            className="lg:hidden border-t px-4 py-3"
+            style={{ backgroundColor: p.surface, borderColor: p.border }}
+          >
+            <div className="grid grid-cols-2 gap-1.5 max-w-5xl mx-auto">
+              {activeNavItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => scrollToSection(item.id)}
+                    style={{
+                      borderColor: p.border,
+                      color: p.textPrimary,
+                    }}
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium text-start cursor-pointer"
                   >
-                    <QrcodeProfile userDetails={userDetails} className="text-white border-none hover:bg-transparent" isOpen={showQR} onClose={() => setShowQR(false)} />
-                  </div>
-                  {/* User Links */}
-                  {userLinks?.length > 0 && (
-                    <div
-                      onClick={() => setShowUserLinks(true)}
-                      className="flex items-center gap-2 px-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-all duration-300 backdrop-blur-md border border-white/10 cursor-pointer"
-                    >
-                      <UserLinks lang={userDetails?.displayLanguage} userLinks={userLinks} className="text-white border-none hover:bg-transparent" isOpen={showUserLinks} onClose={() => setShowUserLinks(false)} />
-                    </div>
-                  )}
-                  {/* Menu Button in Header */}
-                  {activeSectionsCount >= 3 && (
-                    <button
-                      onClick={() => setIsNavOpen(true)}
-                      className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-all duration-300 backdrop-blur-md border border-white/10 font-medium"
-                    >
-                      <Menu size={20} />
-                    </button>
-                  )}
-                </div>
-              </div>
-              {/* Main profile card */}
-              <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 md:p-8 mb-8 hover:bg-white/15 transition-all duration-300">
-                <div className="flex flex-col md:flex-row gap-3 md:gap-8 items-start">
-                  {/* Profile picture */}
-                  <div className="flex-shrink-0 flex items-center gap-2 ">
-                    <div className="relative w-24 h-24 md:w-40 md:h-40 shrink-0">
-                      <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-white/5 rounded-full blur-xl"></div>
-                      {userDetails?.urlimage ? (
-                        <Image priority width={500} height={500}
-                          src={userDetails?.urlimage}
-                          alt={userDetails?.fullname || "Profile Picture"}
-                          className="relative z-10 w-full h-full rounded-full object-cover border-4 border-white/30 shadow-2xl"
-                        />
-                      ) : (
-                        <div className="relative z-10 w-full h-full rounded-full bg-white/10 border-4 border-white/30 shadow-2xl flex items-center justify-center text-white/50">
-                          <User size={48} className="md:w-20 md:h-20 w-12 h-12" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="md:hidden block mt-4">
-                      <h2 className=" text-2xl  font-bold text-white mb-2">{userDetails?.fullname}</h2>
-                      <p className="  text-lg text-white/80 mb-4">{userDetails?.category}</p>
-                    </div>
-                  </div>
+                    <Icon
+                      className="w-3.5 h-3.5 shrink-0"
+                      style={{ color: p.accent }}
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </header>
 
-                  {/* Profile info */}
-                  <div className="flex-1">
-                    <h2 className="md:block hidden text-3xl md:text-4xl font-bold text-white mb-2">{userDetails?.fullname}</h2>
-                    <p className=" md:block hidden text-lg text-white/80 mb-4">{userDetails?.category}</p>
-                    <p className="text-sm md:text-base text-white/70 leading-relaxed mb-4 max-w-2xl">{userDetails?.about}</p>
+      {/* Main Content */}
+      <main className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16">
+        {/* Executive Studio Portrait Hero */}
+        <section className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center pb-14 sm:pb-16 mb-14 border-b" style={{ borderColor: p.border }}>
+          {/* Portrait Column (Top on mobile, End on desktop) */}
+          <div className="md:col-span-5 md:order-2 flex justify-center">
+            <div className="relative w-full max-w-[270px] sm:max-w-[310px] md:max-w-[330px]">
+              {/* Architectural Offset Accent Frame */}
+              <div
+                className="absolute -inset-2.5 rounded-[30px] border pointer-events-none"
+                style={{ borderColor: p.accentBorder }}
+              />
+              <div
+                className="relative aspect-[4/5] w-full rounded-[24px] overflow-hidden border shadow-2xl"
+                style={{
+                  backgroundColor: p.surface,
+                  borderColor: p.border,
+                }}
+              >
+                {userDetails?.urlimage ? (
+                  <Image
+                    priority
+                    loading="eager"
+                    fill
+                    sizes="(max-width: 768px) 310px, 340px"
+                    src={userDetails.urlimage}
+                    alt={userDetails?.fullname || "Profile Picture"}
+                    className="object-cover object-top"
+                  />
+                ) : (
+                  <div
+                    className="w-full h-full flex items-center justify-center"
+                    style={{ color: p.textMuted }}
+                  >
+                    <User className="w-20 h-20 opacity-40" />
+                  </div>
+                )}
 
-                    {/* Quick contact info */}
-                    <div className="flex flex-wrap gap-4">
-                      {userDetails?.country && (
-                        <div className="flex items-center gap-2 text-white/80">
-                          <MapPin size={18} />
-                          <span>{userDetails.country}</span>
-                        </div>
-                      )}
-                      {userDetails?.phoneNumber && (
-                        <div className="flex items-center gap-2 text-white/80">
-                          <Phone size={18} />
-                          <a href={`tel:${userDetails?.phoneNumber}`} className="hover:text-white transition-colors">
-                            {userDetails?.phoneNumber}
-                          </a>
-                        </div>
-                      )}
-                      {(userDetails?.displayEmail || userDetails?.email) && (
-                        <div className="flex items-center gap-2 text-white/80">
-                          <Mail size={18} />
-                          <a href={`mailto:${userDetails?.displayEmail || userDetails?.email}`} className="hover:text-white transition-colors">
-                            {userDetails?.displayEmail || userDetails?.email}
-                          </a>
-                        </div>
-                      )}
+                {/* Subtle Bottom Scrim + Location Caption */}
+                {userDetails?.location && (
+                  <div className="absolute inset-x-0 bottom-0 pt-12 pb-3.5 px-4 bg-gradient-to-t from-black/75 via-black/30 to-transparent">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white text-xs font-medium max-w-full">
+                      <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: p.accent }} />
+                      <span className="truncate">{userDetails.location}</span>
                     </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
+          </div>
 
-            {userDetails && (
-              <div className="max-w-4xl mx-auto">
-                {/* Dynamic Sections with Order */}
-                {(() => {
-                  const sectionOrder = userDetails.sectionOrder && userDetails.sectionOrder.length > 0
-                    ? userDetails.sectionOrder
-                    : ["services", "experience", "skills", "projects", "education", "certificates", "languages"];
+          {/* Editorial Bio Column */}
+          <div className="md:col-span-7 md:order-1 space-y-5 text-center md:text-start">
+            {userDetails?.category && (
+              <div
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border"
+                style={{
+                  backgroundColor: p.accentSoft,
+                  borderColor: p.accentBorder,
+                  color: p.accent,
+                }}
+              >
+                <span
+                  className="w-1.5 h-1.5 rounded-full"
+                  style={{ backgroundColor: p.accent }}
+                />
+                <span>{userDetails.category}</span>
+              </div>
+            )}
 
-                  const sectionContent = {
-                    services: userDetails.services && userDetails.services.length > 0 && (
-                      <div id="services" key="services" className="mb-12 scroll-mt-24">
-                        <h3 className="text-2xl font-bold text-white mb-6">💼 {t('services')}</h3>
-                        <div className="grid md:grid-cols-3 gap-4">
-                          {userDetails.services.map((service, idx) => (
+            <h1
+              className="text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight leading-[1.1]"
+              style={{ color: p.textPrimary }}
+            >
+              {userDetails?.fullname}
+            </h1>
+
+            {userDetails?.about && (
+              <p
+                className="text-sm sm:text-base leading-relaxed max-w-xl mx-auto md:mx-0"
+                style={{ color: p.textSecondary }}
+              >
+                {userDetails.about}
+              </p>
+            )}
+
+            {/* Contact Meta Pills */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-1">
+              {userDetails?.email && (
+                <a
+                  href={`mailto:${userDetails.email}`}
+                  style={{
+                    backgroundColor: p.surface,
+                    borderColor: p.border,
+                    color: p.textSecondary,
+                  }}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm transition hover:opacity-85"
+                >
+                  <Mail className="w-3.5 h-3.5 shrink-0" style={{ color: p.accent }} />
+                  <span className="break-all">{userDetails.email}</span>
+                </a>
+              )}
+              {userDetails?.phoneNumber && (
+                <a
+                  href={`tel:${userDetails.phoneNumber}`}
+                  style={{
+                    backgroundColor: p.surface,
+                    borderColor: p.border,
+                    color: p.textSecondary,
+                  }}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm transition hover:opacity-85"
+                >
+                  <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: p.accent }} />
+                  <span dir="ltr">{userDetails.phoneNumber}</span>
+                </a>
+              )}
+            </div>
+
+            {/* Integrated Social Row */}
+            {socialItems.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-2">
+                {socialItems.map((item, idx) => (
+                  <a
+                    key={idx}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={item.name}
+                    style={{
+                      backgroundColor: p.isLight ? "#FFFFFF" : "rgba(255,255,255,0.92)",
+                      borderColor: p.border,
+                    }}
+                    className="w-9 h-9 rounded-xl border flex items-center justify-center transition-transform hover:-translate-y-0.5 shadow-sm"
+                  >
+                    <Image
+                      width={18}
+                      height={18}
+                      src={item.icon}
+                      alt={item.name}
+                      className="w-4 h-4 object-contain"
+                    />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Dynamic Ordered Portfolio Sections */}
+        {userDetails && (
+          <div className="space-y-16">
+            {(() => {
+              const sectionContent = {
+                services:
+                  userDetails.services &&
+                  userDetails.services.length > 0 && (
+                    <section id="services" key="services" className="scroll-mt-24">
+                      {renderSectionHeader(content?.services || "Services", Layers)}
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        {userDetails.services.map((service, idx) => {
+                          const { title, body } = splitLabelValue(service);
+                          return (
                             <div
                               key={idx}
-                              className="text-sm md:text-base bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 md:p-6 hover:bg-white/15 transition-all duration-300 hover:scale-105"
+                              style={{
+                                backgroundColor: p.surface,
+                                borderColor: p.border,
+                              }}
+                              className="rounded-2xl border p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5"
                             >
-                              <p className=" text-white/90 leading-relaxed">{service}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ),
-                    experience: userDetails.experience && userDetails.experience.length > 0 && (
-                      <div id="experience" key="experience" className="mb-12 scroll-mt-24">
-                        <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                          ⭐ {t('workExperience')}
-                        </h3>
-                        <div className="space-y-6">
-                          {userDetails.experience?.map((exp, i) => (
-                            <div
-                              key={i}
-                              className="p-4 md:p-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl hover:border-gray-400/50 transition"
-                            >
-                              <div className="flex gap-4 mb-4">
-                                <Briefcase className="text-gray-400 flex-shrink-0" size={24} />
-                                <div className="flex-1">
-                                  <h3 className="text-xl font-bold text-gray-300">{exp.role}</h3>
-                                  <p className="text-gray-300 font-semibold">{exp.company}</p>
-                                  <p className="text-gray-400 text-sm">
-                                    {exp.startDate} - {exp.endDate}
-                                  </p>
-                                </div>
+                              <div className="flex items-center justify-between mb-3">
+                                <span
+                                  className="text-xs font-bold tracking-wider px-2.5 py-0.5 rounded-md tabular-nums"
+                                  style={{
+                                    backgroundColor: p.accentSoft,
+                                    color: p.accent,
+                                  }}
+                                >
+                                  {String(idx + 1).padStart(2, "0")}
+                                </span>
                               </div>
-                              <p className="text-sm md:text-base text-gray-300 whitespace-pre-wrap">{exp.description}</p>
+                              {title ? (
+                                <>
+                                  <h4
+                                    className="text-base font-bold mb-2"
+                                    style={{ color: p.textPrimary }}
+                                  >
+                                    {title}
+                                  </h4>
+                                  <p
+                                    className="text-sm leading-relaxed"
+                                    style={{ color: p.textSecondary }}
+                                  >
+                                    {body}
+                                  </p>
+                                </>
+                              ) : (
+                                <p
+                                  className="text-sm sm:text-base leading-relaxed"
+                                  style={{ color: p.textSecondary }}
+                                >
+                                  {body}
+                                </p>
+                              )}
                             </div>
-                          ))}
-                        </div>
+                          );
+                        })}
                       </div>
-                    ),
-                    skills: userDetails.skills && userDetails.skills.length > 0 && (
-                      <div id="skills" key="skills" className="mb-12 scroll-mt-24">
-                        <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                          💡 {t('skills')}
-                        </h3>
-                        <div className="grid md:grid-cols-2 gap-4">
-                          {userDetails.skills.map((skill, idx) => (
-                            <div
-                              key={idx}
-                              className="bg-white/10 backdrop-blur-md border border-white/20 rounded-lg p-4 hover:bg-white/15 transition-all duration-300"
-                            >
-                              <p className="text-white/90">{skill}</p>
+                    </section>
+                  ),
+
+                experience:
+                  userDetails.experience &&
+                  userDetails.experience.length > 0 && (
+                    <section id="experience" key="experience" className="scroll-mt-24">
+                      {renderSectionHeader(
+                        content?.workExperience || "Work Experience",
+                        Briefcase
+                      )}
+                      <div
+                        className="relative space-y-5 ps-5 sm:ps-7 border-s-2"
+                        style={{ borderColor: p.border }}
+                      >
+                        {userDetails.experience.map((exp, i) => (
+                          <div
+                            key={i}
+                            style={{
+                              backgroundColor: p.surface,
+                              borderColor: p.border,
+                            }}
+                            className="relative rounded-2xl border p-5 sm:p-6"
+                          >
+                            {/* Timeline Dot */}
+                            <span
+                              className="absolute top-7 -start-[27px] sm:-start-[35px] w-3 h-3 rounded-full ring-4"
+                              style={{
+                                backgroundColor: p.accent,
+                                boxShadow: `0 0 0 4px ${p.bg}`,
+                              }}
+                            />
+                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                              <div>
+                                <h4
+                                  className="text-lg font-bold"
+                                  style={{ color: p.textPrimary }}
+                                >
+                                  {exp.role || exp.title}
+                                </h4>
+                                <p
+                                  className="text-sm font-semibold mt-0.5"
+                                  style={{ color: p.accent }}
+                                >
+                                  {exp.company}
+                                </p>
+                              </div>
+                              {(exp.startDate || exp.endDate) && (
+                                <span
+                                  className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full text-xs font-medium border shrink-0"
+                                  style={{
+                                    backgroundColor: p.accentSoft,
+                                    borderColor: p.accentBorder,
+                                    color: p.textSecondary,
+                                  }}
+                                >
+                                  <span>{exp.startDate}</span>
+                                  <span>-</span>
+                                  <span>{exp.endDate}</span>
+                                </span>
+                              )}
                             </div>
-                          ))}
-                        </div>
+                            {exp.description && (
+                              <p
+                                className="text-sm leading-relaxed whitespace-pre-wrap"
+                                style={{ color: p.textSecondary }}
+                              >
+                                {exp.description}
+                              </p>
+                            )}
+                          </div>
+                        ))}
                       </div>
-                    ),
-                    projects: userDetails.projects && userDetails.projects.length > 0 && (
-                      <div id="projects" key="projects" className="mb-12 scroll-mt-24">
-                        <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                          📁 {t('projects')}
-                        </h3>
-                        <div className="space-y-6">
-                          {userDetails.projects.map((project, idx) => (
-                            <div
+                    </section>
+                  ),
+
+                projects:
+                  userDetails.projects &&
+                  userDetails.projects.length > 0 && (
+                    <section id="projects" key="projects" className="scroll-mt-24">
+                      {renderSectionHeader(content?.projects || "Projects", Code2)}
+                      <div className="grid sm:grid-cols-2 gap-6">
+                        {userDetails.projects.map((project, idx) => {
+                          const isExpanded = Boolean(expandedProjects[idx]);
+                          return (
+                            <article
                               key={idx}
-                              className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl overflow-hidden hover:bg-white/15 transition-all duration-300 group"
+                              style={{
+                                backgroundColor: p.surface,
+                                borderColor: p.border,
+                              }}
+                              className="rounded-2xl border overflow-hidden flex flex-col group transition-all duration-200 hover:-translate-y-0.5"
                             >
-                              <div className="md:flex">
-                                {project.image && (
-                                  <Image width={500} height={500}
+                              {project.image && (
+                                <div
+                                  onClick={() => setSelectedImage(project.image)}
+                                  className="relative w-full aspect-video overflow-hidden cursor-pointer border-b flex items-center justify-center p-1.5"
+                                  style={{
+                                    borderColor: p.border,
+                                    backgroundColor: p.isLight ? "#F1F5F9" : "rgba(0,0,0,0.28)",
+                                  }}
+                                >
+                                  <Image
+                                    fill
+                                    sizes="(max-width: 640px) 100vw, 50vw"
                                     src={project.image}
                                     alt={project.title || "Project Image"}
-                                    onClick={() => setSelectedImage(project.image)}
-                                    className="w-full md:w-1/3 h-64 md:h-auto object-cover group-hover:scale-110 transition-transform duration-300 cursor-pointer"
+                                    className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-[1.02]"
                                   />
-                                )}
-                                <div className="p-6 flex-1">
-                                  <h4 className="text-lg md:text-xl font-bold text-white mb-2">{project.title}</h4>
-                                  <p onClick={() => setExpanded(!expanded)}
-                                    className={` text-sm md:text-base
-                              text-white/80 mb-4 whitespace-pre-line cursor-pointer transition-all duration-300
-                              ${expanded ? "line-clamp-none" : "line-clamp-3"}
-                            `}
+                                </div>
+                              )}
+                              <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                                <h4
+                                  className="text-lg font-bold mb-2"
+                                  style={{ color: p.textPrimary }}
+                                >
+                                  {project.title}
+                                </h4>
+                                {project.description && (
+                                  <p
+                                    onClick={() =>
+                                      setExpandedProjects((prev) => ({
+                                        ...prev,
+                                        [idx]: !prev[idx],
+                                      }))
+                                    }
+                                    className={`text-sm leading-relaxed mb-4 whitespace-pre-line cursor-pointer ${
+                                      isExpanded ? "line-clamp-none" : "line-clamp-3"
+                                    }`}
+                                    style={{ color: p.textSecondary }}
                                   >
                                     {project.description}
                                   </p>
-                                  <div className="flex flex-wrap gap-2 mb-4">
-                                    {project.technologies?.map((tech, i) => (
+                                )}
+
+                                {project.technologies?.length > 0 && (
+                                  <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                                    {project.technologies.map((tech, i) => (
                                       <span
                                         key={i}
-                                        className=" px-3 py-1 bg-white/10 border border-white/20 rounded-full text-xs text-white/80"
+                                        className="px-2.5 py-1 rounded-md text-xs font-medium border"
+                                        style={{
+                                          backgroundColor: p.accentSoft,
+                                          borderColor: p.accentBorder,
+                                          color: p.accent,
+                                        }}
                                       >
                                         {tech}
                                       </span>
                                     ))}
                                   </div>
+                                )}
+
+                                {project.link && (
                                   <a
                                     href={project.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-white transition-all duration-300"
+                                    style={{
+                                      backgroundColor: p.btnBg,
+                                      color: p.btnText,
+                                    }}
+                                    className="inline-flex items-center justify-center gap-1.5 self-start px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-opacity hover:opacity-90"
                                   >
-                                    <Globe size={16} />
-                                    {t('viewProject')}
+                                    <span>{content?.viewProject || "View Project"}</span>
+                                    <ArrowUpRight className="w-4 h-4" />
                                   </a>
-                                </div>
+                                )}
                               </div>
-                            </div>
-                          ))}
-                        </div>
+                            </article>
+                          );
+                        })}
                       </div>
-                    ),
-                    education: userDetails.education && userDetails.education.length > 0 && (
-                      <div id="education" key="education" className="mb-12 text-sm md:text-base scroll-mt-24">
-                        <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                          🎓 {t('education')}
-                        </h3>
-                        <div className="space-y-4">
-                          {userDetails.education.map((edu, idx) => (
+                    </section>
+                  ),
+
+                skills:
+                  userDetails.skills &&
+                  userDetails.skills.length > 0 && (
+                    <section id="skills" key="skills" className="scroll-mt-24">
+                      {renderSectionHeader(content?.skills || "Skills", Wrench)}
+                      <div className="grid sm:grid-cols-2 gap-3.5">
+                        {userDetails.skills.map((skill, idx) => {
+                          const { title, body } = splitLabelValue(skill);
+                          return (
                             <div
                               key={idx}
-                              className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 md:p-6 hover:bg-white/15 transition-all duration-300"
+                              style={{
+                                backgroundColor: p.surface,
+                                borderColor: p.border,
+                              }}
+                              className="rounded-xl border p-4 sm:p-5 flex items-start gap-3"
                             >
-                              <div className="mb-2">
-                                <div className="flex items-center justify-between">
-                                  <h4 className="text-xl font-bold text-white">{edu.degree}</h4>
-                                  <span className="text-sm text-white/60">
-                                    {edu.startYear} - {edu.endYear}
-                                  </span>
-                                </div>
-                                <p className="text-white/80 font-semibold">{edu.school}</p>
-                              </div>
-                              {edu.field && (
-                                <div className="mt-3 p-4 bg-black/30 rounded-lg border-l-4 border-white/30">
-                                  <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">{t('field')}</p>
-                                  <p className="text-sm md:text-base text-white/80 leading-relaxed">
-                                    {edu.field}
+                              <span
+                                className="w-2 h-2 rounded-full mt-2 shrink-0"
+                                style={{ backgroundColor: p.accent }}
+                              />
+                              <div className="min-w-0">
+                                {title ? (
+                                  <>
+                                    <p
+                                      className="text-sm font-bold mb-1"
+                                      style={{ color: p.textPrimary }}
+                                    >
+                                      {title}
+                                    </p>
+                                    <p
+                                      className="text-xs sm:text-sm leading-relaxed"
+                                      style={{ color: p.textSecondary }}
+                                    >
+                                      {body}
+                                    </p>
+                                  </>
+                                ) : (
+                                  <p
+                                    className="text-sm leading-relaxed"
+                                    style={{ color: p.textSecondary }}
+                                  >
+                                    {body}
                                   </p>
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ),
-                    certificates: userDetails.certificates && userDetails.certificates.length > 0 && (
-                      <div id="certificates" key="certificates" className="mb-12 text-sm md:text-base scroll-mt-24">
-                        <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-                          📜 {t('certificates') || "Certificates"}
-                        </h3>
-                        <div className="grid md:grid-cols-2 gap-6">
-                          {userDetails.certificates.map((cert, idx) => (
-                            <div
-                              key={idx}
-                              className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl overflow-hidden hover:bg-white/15 transition-all duration-300 group flex flex-col"
-                            >
-                              {cert.cfimage && (
-                                <div className="relative h-56 w-full bg-gray-900/50 overflow-hidden cursor-pointer border-b border-white/10 flex items-center justify-center p-4" onClick={() => setSelectedImage(cert.cfimage)}>
-                                  <Image
-                                    src={cert.cfimage}
-                                    alt={cert.name || "Certificate Image"}
-                                    fill
-                                    className="object-contain p-2 group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl"
-                                  />
-                                </div>
-                              )}
-                              <div className="p-4 flex-1 flex flex-col">
-                                {cert.description && (
-                                  <p className="text-white/90 font-medium text-base leading-relaxed whitespace-pre-wrap break-all">{cert.description}</p>
                                 )}
                               </div>
                             </div>
-                          ))}
-                        </div>
+                          );
+                        })}
                       </div>
-                    ),
-                    languages: userDetails.languages && userDetails.languages.length > 0 && (
-                      <div id="languages" key="languages" className="mb-12 scroll-mt-24">
-                        <h3 className="text-2xl font-bold text-white mb-6">🌍 {t('languages')}</h3>
-                        <div className="grid md:grid-cols-3 gap-4">
-                          {userDetails.languages.map((lang, idx) => (
-                            <div
-                              key={idx}
-                              className="bg-white/10 backdrop-blur-md border border-white/20 rounded-lg p-4 hover:bg-white/15 transition-all duration-300"
-                            >
-                              <p className="text-white/90">{lang}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )
-                  }
-                  return sectionOrder.map(item => sectionContent[item])
-                })()}
+                    </section>
+                  ),
 
-                {/* Social Media */}
-                {userDetails.socials && Object.values(userDetails.socials).some(url => url) && (
-                  <div className="mb-12">
-                    <h3 className="text-2xl font-bold text-white mb-6">{t('followMe')}</h3>
-                    <div className="flex gap-4 flex-wrap">
-                      {[
-                        { name: "linkedin", url: userDetails.socials.linkedin, icon: "/icons/linkedin.svg" },
-                        { name: "github", url: userDetails.socials.github, icon: "/icons/github.svg" },
-                        { name: "facebook", url: userDetails.socials.facebook, icon: "/icons/facebook.svg" },
-                        { name: "whatsapp", url: userDetails.socials.whatsapp, icon: "/icons/whatsapp.svg" },
-                        { name: "tiktok", url: userDetails.socials.tiktok, icon: "/icons/tiktok.svg" },
-                        { name: "reddit", url: userDetails.socials.reddit, icon: "/icons/reddit.svg" },
-                        { name: "twitch", url: userDetails.socials.twitch, icon: "/icons/twitch.svg" },
-                        { name: "instagram", url: userDetails.socials.instagram, icon: "/icons/instagram.svg" },
-                        { name: "snapchat", url: userDetails.socials.snapchat, icon: "/icons/snapchat.svg" },
-                        { name: "twitter", url: userDetails.socials.twitter, icon: "/icons/twitter.svg" },
-                        { name: "youtube", url: userDetails.socials.youtube, icon: "/icons/youtube.svg" },
-                        { name: "telegram", url: userDetails.socials.telegram, icon: "/icons/telegram.svg" },
-                      ]
-                        .filter((item) => item.url)
-                        .map((item, i) => (
-                          <a
-                            key={i}
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-4 bg-white backdrop-blur-md border border-white/20 rounded-lg  transition-all duration-300"
+                education:
+                  userDetails.education &&
+                  userDetails.education.length > 0 && (
+                    <section id="education" key="education" className="scroll-mt-24">
+                      {renderSectionHeader(
+                        content?.education || "Education",
+                        GraduationCap
+                      )}
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        {userDetails.education.map((edu, idx) => (
+                          <div
+                            key={idx}
+                            style={{
+                              backgroundColor: p.surface,
+                              borderColor: p.border,
+                            }}
+                            className="rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-3"
                           >
-                            <Image width={500} height={500} src={item.icon} alt={item.name || "Social Icon"} className="w-6 h-6" />
-                          </a>
+                            <div>
+                              <div className="flex items-start justify-between gap-2 mb-2">
+                                <h4
+                                  className="text-base sm:text-lg font-bold leading-snug"
+                                  style={{ color: p.textPrimary }}
+                                >
+                                  {edu.degree}
+                                </h4>
+                                {(edu.startYear || edu.endYear) && (
+                                  <span
+                                    className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-0.5 rounded-full border shrink-0"
+                                    style={{
+                                      backgroundColor: p.accentSoft,
+                                      borderColor: p.accentBorder,
+                                      color: p.accent,
+                                    }}
+                                  >
+                                    <span>{edu.startYear}</span>
+                                    <span>-</span>
+                                    <span>{edu.endYear}</span>
+                                  </span>
+                                )}
+                              </div>
+                              <p
+                                className="text-sm font-semibold"
+                                style={{ color: p.textSecondary }}
+                              >
+                                {edu.school}
+                              </p>
+                            </div>
+                            {edu.field && (
+                              <p
+                                className="text-xs sm:text-sm pt-3 border-t leading-relaxed"
+                                style={{
+                                  borderColor: p.border,
+                                  color: p.textMuted,
+                                }}
+                              >
+                                {edu.field}
+                              </p>
+                            )}
+                          </div>
                         ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </section>
+                      </div>
+                    </section>
+                  ),
 
-          {/* Footer */}
-          <footer className="border-t border-white/10 bg-black/20 backdrop-blur-md">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
-              <p className="text-white/60">
-                © {new Date().getFullYear()} {userDetails?.fullname}. {t('allRightsReserved')} ©
-              </p>
-            </div>
-          </footer>
+                certificates:
+                  userDetails.certificates &&
+                  userDetails.certificates.length > 0 && (
+                    <section
+                      id="certificates"
+                      key="certificates"
+                      className="scroll-mt-24"
+                    >
+                      {renderSectionHeader(
+                        content?.certificates || "Certificates",
+                        Award
+                      )}
+                      <div className="grid sm:grid-cols-2 gap-5">
+                        {userDetails.certificates.map((cert, idx) => (
+                          <div
+                            key={idx}
+                            style={{
+                              backgroundColor: p.surface,
+                              borderColor: p.border,
+                            }}
+                            className="rounded-2xl border overflow-hidden flex flex-col group"
+                          >
+                            {cert.cfimage && (
+                              <div
+                                onClick={() => setSelectedImage(cert.cfimage)}
+                                style={{
+                                  borderColor: p.border,
+                                  backgroundColor: p.isLight
+                                    ? "#F1F5F9"
+                                    : "rgba(0,0,0,0.28)",
+                                }}
+                                className="relative aspect-[16/10] w-full overflow-hidden cursor-pointer border-b"
+                              >
+                                <Image
+                                  src={cert.cfimage}
+                                  alt={cert.name || "Certificate Image"}
+                                  fill
+                                  className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                                />
+                              </div>
+                            )}
+                            <div className="p-4 sm:p-5 space-y-1">
+                              {cert.name && (
+                                <h4
+                                  className="text-sm sm:text-base font-bold"
+                                  style={{ color: p.textPrimary }}
+                                >
+                                  {cert.name}
+                                </h4>
+                              )}
+                              {cert.description && (
+                                <p
+                                  className="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words"
+                                  style={{ color: p.textSecondary }}
+                                >
+                                  {cert.description}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  ),
 
+                languages:
+                  userDetails.languages &&
+                  userDetails.languages.length > 0 && (
+                    <section id="languages" key="languages" className="scroll-mt-24">
+                      {renderSectionHeader(
+                        content?.languages || "Languages",
+                        LanguagesIcon
+                      )}
+                      <div className="flex flex-wrap gap-3">
+                        {userDetails.languages.map((langItem, idx) => (
+                          <div
+                            key={idx}
+                            style={{
+                              backgroundColor: p.surface,
+                              borderColor: p.border,
+                              color: p.textPrimary,
+                            }}
+                            className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-sm font-medium"
+                          >
+                            <Globe
+                              className="w-4 h-4 shrink-0"
+                              style={{ color: p.accent }}
+                            />
+                            <span>{langItem}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  ),
+              };
 
-          {/* Scroll To Top Button */}
-          <button
-            onClick={scrollToTop}
-            className={`fixed bottom-8 right-8 z-40 p-3 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-full shadow-2xl hover:bg-white/20 hover:scale-110 transition-all duration-300 group ${showScrollTop ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}`}
+              return sectionOrder.map((item) => sectionContent[item]);
+            })()}
+          </div>
+        )}
+      </main>
+
+      {/* Clean Footer */}
+      <footer className="border-t" style={{ borderColor: p.border }}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+          <p style={{ color: p.textMuted }}>
+            © {new Date().getFullYear()} {userDetails?.fullname}.{" "}
+            {content?.allRightsReserved}
+          </p>
+          <Link
+            href="https://mylio.site"
+            className="font-medium hover:opacity-80 transition"
+            style={{ color: p.accent }}
           >
-            <ArrowUp size={24} />
-          </button>
+            mylio.site
+          </Link>
         </div>
-      </div >
-    </div >
-  )
+      </footer>
+
+      {/* Scroll To Top Button */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Scroll to top"
+        style={{
+          backgroundColor: p.surface,
+          borderColor: p.border,
+          color: p.textPrimary,
+        }}
+        className={`fixed bottom-6 end-6 z-40 p-3 rounded-full border shadow-xl transition-all duration-300 cursor-pointer ${
+          showScrollTop
+            ? "translate-y-0 opacity-100"
+            : "translate-y-16 opacity-0 pointer-events-none"
+        }`}
+      >
+        <ArrowUp size={20} />
+      </button>
+    </div>
+  );
 }

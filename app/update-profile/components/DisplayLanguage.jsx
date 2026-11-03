@@ -1,16 +1,17 @@
 "use client"
 import 'flag-icons/css/flag-icons.min.css'
-import axios from 'axios'
-import { CheckCheck, Loader, Globe } from '../../components/Icons'
-import React, { useState } from 'react'
+import axios from 'axios';
+import { useRouter } from 'next/navigation';
+import { handleApiError } from "../../utils/apiErrorHandler";
+const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
+import { CheckCheck, Loader, Globe } from '../../components/lucide-react'
+import { useState } from 'react'
 import { useToast } from '../../components/Toast'
-import { getTranslation } from '../../translations/update-profile'
 
-
-function DisplayLanguage({ userData, setUserDetails }) {
+function DisplayLanguage({ data, setData, content }) {
+    const router = useRouter()
     const toast = useToast()
-    const [displayLanguage, setDisplayLanguage] = useState(userData?.displayLanguage || "en")
-    const t = getTranslation(displayLanguage || 'en');
+    const [displayLanguage, setDisplayLanguage] = useState(data?.user?.displayLanguage || "en")
     const [loading, setLoading] = useState(false)
 
     const handleSave = async (e) => {
@@ -18,15 +19,26 @@ function DisplayLanguage({ userData, setUserDetails }) {
         setLoading(true)
 
         try {
-            await axios.put(`/api/proxy/users/update/display-language`, { displayLanguage })
-            toast.success(t('userInfo.savedSuccessfully'))
-            setUserDetails(prev => ({
-                ...(prev || {}),
-                displayLanguage
+            await axios.put(`${SERVER_URL}/api/users/update/display-language`, { displayLanguage }, { withCredentials: true })
+            toast.success(content?.savedSuccessfully || "Saved successfully!")
+            if (setData) {
+                setData(prev => ({
+                    ...prev,
+                    user: {
+                        ...(prev?.user || {}),
+                        displayLanguage
+                    }
+                }))
+            }
+            localStorage.setItem(`data_${data?.user?.username}`, JSON.stringify({
+                ...data,
+                user: {
+                    ...(data?.user || {}),
+                    displayLanguage
+                }
             }))
         } catch (error) {
-            console.error("Error updating display language:", error)
-            toast.error(t("displayLanguage.errorMessage") || "Failed to update display language")
+            await handleApiError({ error, defaultErrorMsg: content?.errorMessage || "Failed to update display language", toast, router });
         } finally {
             setLoading(false)
         }
@@ -57,21 +69,21 @@ function DisplayLanguage({ userData, setUserDetails }) {
     const currentFlag = languages.find(l => l.value === displayLanguage)?.flag || 'gb';
 
     return (
-        <form onSubmit={handleSave} className="relative w-full" dir={userData?.displayLanguage === 'ar' ? 'rtl' : 'ltr'}>
-            <div className="bg-white/80 md:p-2 space-y-8">
+        <form onSubmit={handleSave} className="relative w-full" dir={data?.user?.displayLanguage === 'ar' ? 'rtl' : 'ltr'}>
+            <div className="space-y-4 sm:space-y-6">
 
-                {/* Header Section */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-gray-100">
-                    <div className="flex items-start gap-4">
-                        <div className="p-1.5 bg-white rounded-xl shadow-sm border border-gray-100">
-                            <span className={`fi fi-${currentFlag} text-2xl rounded shadow-sm`}></span>
+                {/* Header Section (Save always visible at top on mobile & desktop) */}
+                <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-zinc-100">
+                    <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 bg-zinc-50 rounded-lg border border-zinc-200/80 flex items-center justify-center">
+                            <span className={`fi fi-${currentFlag} text-lg sm:text-xl rounded-sm`}></span>
                         </div>
-                        <div className="space-y-1">
-                            <h2 className="text-lg font-bold text-gray-800">
-                                {t('displayLanguage.title')}
+                        <div className="space-y-0.5 min-w-0">
+                            <h2 className="text-sm sm:text-lg font-semibold text-zinc-900 leading-tight">
+                                {content?.title || "Display Language"}
                             </h2>
-                            <p className="text-gray-500 text-xs md:text-sm max-w-2xl">
-                                {t('displayLanguage.description')}
+                            <p className="text-zinc-500 text-[11px] sm:text-sm leading-snug max-w-xl">
+                                {content?.description || "Choose the language in which your portfolio will be displayed to visitors."}
                             </p>
                         </div>
                     </div>
@@ -80,39 +92,39 @@ function DisplayLanguage({ userData, setUserDetails }) {
                         type="submit"
                         disabled={loading}
                         className="
-                            hidden md:flex
-                            bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700
-                            text-white font-bold px-8 py-3 rounded-xl
-                            shadow-lg hover:shadow-teal-500/30 disabled:opacity-50 disabled:shadow-none
-                            transition-all duration-300 items-center gap-2.5 transform hover:-translate-y-0.5
+                            inline-flex shrink-0
+                            bg-zinc-900 hover:bg-zinc-800
+                            text-white font-medium px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-lg
+                            disabled:opacity-50 text-xs sm:text-sm
+                            transition-colors items-center gap-1.5 sm:gap-2 cursor-pointer
                         "
                     >
                         {loading ? (
                             <>
-                                <Loader size={20} className="animate-spin" />
-                                <span>{t('displayLanguage.saving')}</span>
+                                <Loader size={15} className="animate-spin" />
+                                <span>{content?.saving || "Saving..."}</span>
                             </>
                         ) : (
                             <>
-                                <CheckCheck size={20} />
-                                <span>{t('displayLanguage.save')}</span>
+                                <CheckCheck size={15} />
+                                <span>{content?.save || "Save"}</span>
                             </>
                         )}
                     </button>
                 </div>
 
-                {/* Languages Grid */}
-                <div className="grid grid-cols-4 gap-2 md:gap-4">
+                {/* Languages Grid: compact 4-col tiles on mobile, spacious 3-col cards on sm+ */}
+                <div className="grid grid-cols-4 sm:grid-cols-3 gap-1.5 sm:gap-3.5">
                     {languages.map((lang) => {
                         const isSelected = displayLanguage === lang.value;
                         return (
                             <label
                                 key={lang.value}
                                 className={`
-                                    relative group cursor-pointer rounded-lg md:rounded-xl border-2 transition-all duration-200 overflow-hidden
+                                    relative group cursor-pointer rounded-lg sm:rounded-xl border transition-all duration-150 overflow-hidden
                                     ${isSelected
-                                        ? 'border-teal-500 bg-teal-50/30 shadow-md ring-1 ring-teal-500/20'
-                                        : 'border-gray-100 bg-white hover:border-teal-200 hover:shadow-lg hover:shadow-gray-100/50'
+                                        ? 'border-teal-600 bg-teal-50/40 ring-1 ring-teal-600/20'
+                                        : 'border-zinc-200/90 bg-white hover:border-zinc-300 hover:bg-zinc-50/60'
                                     }
                                 `}
                             >
@@ -125,63 +137,40 @@ function DisplayLanguage({ userData, setUserDetails }) {
                                     className="hidden"
                                 />
 
-                                <div className="p-1.5 md:p-4 flex flex-col md:flex-row md:items-start gap-1.5 md:gap-4 md:text-left">
+                                {/* Mobile corner checkmark so text stays perfectly centered */}
+                                {isSelected && (
+                                    <span className="sm:hidden absolute top-1 end-1 w-3.5 h-3.5 rounded-full bg-teal-600 flex items-center justify-center">
+                                        <CheckCheck className="w-2 h-2 text-white" />
+                                    </span>
+                                )}
+
+                                <div className="p-2 sm:p-3.5 flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start gap-1 sm:gap-3 text-center sm:text-start h-full">
                                     <div className={`
-                                        w-8 h-8 md:w-12 md:h-12 rounded-lg md:rounded-xl flex items-center justify-center shadow-sm text-xl md:text-2xl
-                                        ${isSelected ? 'bg-white shadow-teal-100' : 'bg-gray-50'}
+                                        w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-md sm:rounded-lg flex items-center justify-center text-base sm:text-xl border
+                                        ${isSelected ? 'bg-white border-teal-200' : 'bg-zinc-50 border-zinc-200/60'}
                                     `}>
-                                        <span className={`fi fi-${lang.flag} rounded-md`}></span>
+                                        <span className={`fi fi-${lang.flag} rounded-sm`}></span>
                                     </div>
 
                                     <div className="flex-1 min-w-0 w-full">
-                                        <div className="flex flex-col md:flex-row items-center justify-center md:justify-between gap-1">
-                                            <span className={`font-bold text-[10px] md:text-base truncate w-full ${isSelected ? 'text-teal-900' : 'text-gray-800'}`}>
+                                        <div className="flex items-center justify-center sm:justify-between gap-1.5">
+                                            <span className={`font-semibold text-[10px] sm:text-sm leading-tight break-words ${isSelected ? 'text-teal-900' : 'text-zinc-800'}`}>
                                                 {lang.label}
                                             </span>
                                             {isSelected && (
-                                                <div className="hidden md:flex w-5 h-5 rounded-full bg-teal-500 items-center justify-center animate-in zoom-in duration-200">
+                                                <div className="hidden sm:flex w-5 h-5 shrink-0 rounded-full bg-teal-600 items-center justify-center">
                                                     <CheckCheck className="w-3 h-3 text-white" />
                                                 </div>
                                             )}
                                         </div>
-                                        <p className={`hidden md:block text-xs mt-1 transition-colors duration-200 ${isSelected ? 'text-teal-600' : 'text-gray-400 group-hover:text-gray-500'}`}>
+                                        <p className={`hidden sm:block text-xs mt-1 leading-snug ${isSelected ? 'text-teal-700/90' : 'text-zinc-500'}`}>
                                             {lang.description || lang.label}
                                         </p>
                                     </div>
                                 </div>
-
-                                {/* Active Indicator Bar */}
-                                <div className={`absolute bottom-0 left-0 w-full h-0.5 md:h-1 transition-all duration-300 ${isSelected ? 'bg-teal-500' : 'bg-transparent group-hover:bg-teal-100'}`} />
                             </label>
                         );
                     })}
-                </div>
-
-                {/* Mobile Save Button */}
-                <div className="md:hidden pt-4 border-t border-gray-100">
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="
-                            w-full justify-center
-                            bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700
-                            text-white font-bold px-6 py-3.5 rounded-xl
-                            shadow-lg shadow-teal-500/20 hover:shadow-teal-500/40 disabled:opacity-50 
-                            transition-all duration-300 flex items-center gap-2
-                        "
-                    >
-                        {loading ? (
-                            <>
-                                <Loader size={20} className="animate-spin" />
-                                <span>{t('displayLanguage.saving')}</span>
-                            </>
-                        ) : (
-                            <>
-                                <CheckCheck size={20} />
-                                <span>{t('displayLanguage.save')}</span>
-                            </>
-                        )}
-                    </button>
                 </div>
             </div>
         </form>

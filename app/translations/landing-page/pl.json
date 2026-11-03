@@ -1,87 +1,91 @@
 {
-    "navbar": {
-        "features": "Funkcje",
-        "showcase": "Galeria",
-        "pricing": "Cennik",
-        "auth": {
-            "signIn": "Zaloguj się",
-            "signInWithGoogle": "Zaloguj się przez Google",
-            "getStarted": "Rozpocznij",
-            "updateProfile": "Aktualizuj profil",
-            "businessLinks": "Linki biznesowe",
-            "support": "Wsparcie",
-            "signOut": "Wyloguj się",
-            "customDomain": "Domena niestandardowa",
-            "payment": "Płatność"
-        }
-    },
-    "hero": {
-        "title_part1": "Twoje Portfolio,",
-        "title_part2": "Na wyższym poziomie",
-        "description": "Stwórz profesjonalne portfolio w zaledwie 5 minut—bez żadnego kodowania. Zaprezentuj swoje umiejętności, doświadczenie i projekty w jednym pięknym portfolio, które pomaga rekruterom szybko zrozumieć Twój profil i zwiększa Twoje szanse na zdobycie kolejnej pracy lub zlecenia freelance.",
-        "free_trial": "30 dni za darmo",
-        "start_building": "Zacznij budować",
-        "watch_demo": "Obejrzyj demo"
-    },
-    "features": {
-        "title": "Dlaczego warto wybrać DGT Portfolio",
-        "subtitle": "Stwórz profesjonalne portfolio, zaprezentuj swoje umiejętności i wyróżnij się przed rekruterami — wszystko bez kodowania.",
-        "items": [
-            {
-                "title": "Zbuduj bez kodowania",
-                "description": "Stwórz profesjonalne portfolio w kilka minut bez pisania ani jednej linijki kodu."
-            },
-            {
-                "title": "Twój własny link do portfolio",
-                "description": "Zdobądź spersonalizowaną subdomenę, taką jak <strong>twojanazwa.mylio.site</strong>, i udostępniaj ją wszędzie."
-            },
-            {
-                "title": "Profesjonalny kod QR",
-                "description": "Wygeneruj kod QR dla swojego portfolio i natychmiast udostępnij go online lub offline."
-            },
-            {
-                "title": "Nowoczesne motywy portfolio",
-                "description": "Wybieraj z pięknie zaprojektowanych motywów, które pasują do Twojej osobistej marki."
-            },
-            {
-                "title": "Udostępniaj wszędzie",
-                "description": "Wysyłaj swoje portfolio jednym linkiem w mediach społecznościowych, e-mailach lub podaniach o pracę."
-            },
-            {
-                "title": "Szybkie i zoptymalizowane pod kątem SEO",
-                "description": "Ładuje się szybko i pomaga Twojemu portfolio zostać odkrytym przez wyszukiwarki."
-            }
-        ]
-    },
-    "pricing": {
-        "title": "Jedna płatność. Portfolio na całe życie.",
-        "subtitle": "Stwórz swoje profesjonalne portfolio, wygeneruj CV i bądź online na zawsze — bez subskrypcji i opłat cyklicznych.",
-        "recommended": "Najlepsza wartość",
-        "lifetime": {
-            "name": "Plan na całe życie",
-            "description": "Zbuduj swoje portfolio raz i zachowaj je online na zawsze.",
-            "period": "zapłać raz"
-        },
-        "cta": "Odblokuj dożywotni dostęp",
-        "whatsIncluded": "Co jest zawarte",
-        "noFees": "Brak subskrypcji • Brak opłat miesięcznych • Twoje na zawsze",
-        "features": [
-            "Dożywotni dostęp — jednorazowa płatność",
-            "Profesjonalna strona portfolio",
-            "Wbudowany generator CV",
-            "Własna subdomena portfolio",
-            "Zoptymalizowane pod SEO i widoczność",
-            "Wiele nowoczesnych motywów",
-            "Wszystkie przyszłe aktualizacje wliczone",
-            "Priorytetowa obsługa klienta"
-        ]
-    },
-    "cta": {
-        "title": "Gotowy, aby pokazać swój talent?",
-        "subtitle": "Dołącz do tysięcy twórców budujących swoje wymarzone portfolio już dziś",
-        "button": "Utwórz swoje portfolio"
-    },
-    "footer": {
-        "rights": "Wszelkie prawa zastrzeżone."
+  "navbar": {
+    "features": "Funkcje",
+    "showcase": "Galeria",
+    "pricing": "Cennik",
+    "auth": {
+      "signIn": "Zaloguj się",
+      "signInWithGoogle": "Zaloguj się przez Google",
+      "getStarted": "Rozpocznij",
+      "updateProfile": "Aktualizuj profil",
+      "businessLinks": "Linki biznesowe",
+      "support": "Wsparcie",
+      "signOut": "Wyloguj się",
+      "customDomain": "Domena niestandardowa",
+      "payment": "Płatność",
+      "register": "Zarejestruj się"
     }
+  },
+  "hero": {
+    "title_part1": "Twoje Profesjonalne",
+    "title_part2": "Portfolio Online",
+    "description": "Stwórz profesjonalną stronę portfolio w kilka minut, bez kodowania i projektowania. Wybierz gotowy szablon, dodaj projekty, staże, umiejętności i osiągnięcia z pobieraniem CV w PDF i kodem QR.",
+    "free_trial": "7 dni za darmo",
+    "start_building": "Zacznij budować",
+    "watch_demo": "Obejrzyj demo",
+    "lifetime_offer": "Potem 19 $ jednorazowo • Bez subskrypcji"
+  },
+  "features": {
+    "title": "Dlaczego warto wybrać myliosite",
+    "subtitle": "Stwórz profesjonalne portfolio, zaprezentuj swoje umiejętności i wyróżnij się przed rekruterami, wszystko bez kodowania.",
+    "items": [
+      {
+        "title": "42 Gotowych Szablonów",
+        "description": "Wybierz nowoczesny szablon z wieloma kolorami i wpisz swoje dane, bez kodowania i grafiki."
+      },
+      {
+        "title": "Twój Własny Link",
+        "description": "Otrzymaj spersonalizowany adres jak <strong>yourname.mylio.site</strong> w kilka chwil."
+      },
+      {
+        "title": "Pobieranie CV w PDF",
+        "description": "Odwiedzający i rekruterzy mogą pobrać Twoje CV w formacie PDF bezpośrednio z portfolio."
+      },
+      {
+        "title": "Kod QR do Twojego CV",
+        "description": "Wygeneruj kod QR swojej strony i dodaj go do CV lub wizytówki."
+      },
+      {
+        "title": "Łatwe Udostępnianie",
+        "description": "Dodaj link na LinkedIn, do bio na Instagramie oraz w aplikacjach o pracę i staż."
+      },
+      {
+        "title": "Wszystkie Osiągnięcia Razem",
+        "description": "Zaprezentuj projekty uczelniane, staże, doświadczenie, umiejętności i certyfikaty w jednym szybkim serwisie."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Jedna płatność. Portfolio na całe życie.",
+    "subtitle": "Stwórz swoje profesjonalne portfolio, wygeneruj CV i bądź online na zawsze, bez subskrypcji i opłat cyklicznych.",
+    "recommended": "Najlepsza wartość",
+    "lifetime": {
+      "name": "Plan na całe życie",
+      "description": "Zbuduj swoje portfolio raz i zachowaj je online na zawsze.",
+      "period": "zapłać raz"
+    },
+    "cta": "Odblokuj dożywotni dostęp",
+    "whatsIncluded": "Co jest zawarte",
+    "noFees": "Brak subskrypcji • Brak opłat miesięcznych • Twoje na zawsze",
+    "features": [
+      "42 profesjonalne szablony × 14 kolorów każdy",
+      "8 szablonów CV PDF (ATS + kreatywne)",
+      "Osobisty link z Twoim imieniem (twojeimie.mylio.site)",
+      "Natychmiastowy kod QR do pobrania do CV",
+      "18 języków wyświetlania do wyboru",
+      "Nielimitowane edycje, zmiana motywów i kolejności",
+      "Wszystkie linki społecznościowe w jednym miejscu",
+      "Optymalizacja SEO dla widoczności w Google",
+      "Jednorazowa płatność bez abonamentu",
+      "Wszystkie przyszłe szablony, aktualizacje i wsparcie"
+    ]
+  },
+  "cta": {
+    "title": "Gotowy na swoje profesjonalne portfolio?",
+    "subtitle": "Dołącz do profesjonalistów prezentujących swoje doświadczenie i projekty online",
+    "button": "Stwórz profesjonalne portfolio"
+  },
+  "footer": {
+    "rights": "Wszelkie prawa zastrzeżone."
+  }
 }

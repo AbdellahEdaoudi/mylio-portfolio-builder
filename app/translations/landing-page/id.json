@@ -1,87 +1,91 @@
 {
-    "navbar": {
-        "features": "Fitur",
-        "showcase": "Pameran",
-        "pricing": "Harga",
-        "auth": {
-            "signIn": "Masuk",
-            "signInWithGoogle": "Masuk dengan Google",
-            "getStarted": "Mulai",
-            "updateProfile": "Perbarui Profil",
-            "businessLinks": "Tautan Bisnis",
-            "support": "Dukungan",
-            "signOut": "Keluar",
-            "customDomain": "Domain Kustom",
-            "payment": "Pembayaran"
-        }
-    },
-    "hero": {
-        "title_part1": "Portofolio Anda,",
-        "title_part2": "Meningkat",
-        "description": "Buat portofolio profesional hanya dalam 5 menit—tanpa perlu coding. Tampilkan keahlian, pengalaman, dan proyek Anda dalam satu portofolio indah yang membantu rekruter memahami profil Anda dengan cepat dan meningkatkan peluang Anda untuk mendapatkan pekerjaan atau kesempatan freelance berikutnya.",
-        "free_trial": "Coba gratis 30 hari",
-        "start_building": "Mulai Membangun",
-        "watch_demo": "Tonton Demo"
-    },
-    "features": {
-        "title": "Mengapa memilih DGT Portfolio",
-        "subtitle": "Buat portofolio profesional, pamerkan keahlian Anda, dan tampil menonjol di depan perekrut — semua tanpa coding.",
-        "items": [
-            {
-                "title": "Bangun Tanpa Coding",
-                "description": "Buat portofolio profesional dalam hitungan menit tanpa menulis satu baris kode pun."
-            },
-            {
-                "title": "Tautan Portofolio Anda Sendiri",
-                "description": "Dapatkan subdomain kustom seperti <strong>namakamu.mylio.site</strong> dan bagikan di mana saja."
-            },
-            {
-                "title": "Kode QR Profesional",
-                "description": "Hasilkan kode QR untuk portofolio Anda dan bagikan secara instan secara online atau offline."
-            },
-            {
-                "title": "Tema Portofolio Modern",
-                "description": "Pilih dari tema-tema yang dirancang dengan indah yang sesuai dengan merek pribadi Anda."
-            },
-            {
-                "title": "Bagikan di Mana Saja",
-                "description": "Kirim portofolio Anda dengan satu tautan di media sosial, email, atau lamaran pekerjaan."
-            },
-            {
-                "title": "Cepat & Dioptimalkan SEO",
-                "description": "Memuat dengan cepat dan membantu portofolio Anda ditemukan oleh mesin pencari."
-            }
-        ]
-    },
-    "pricing": {
-        "title": "Satu Pembayaran. Portofolio Seumur Hidup.",
-        "subtitle": "Buat portofolio profesional Anda, buat CV Anda, dan tetap online selamanya — tanpa langganan atau biaya berulang.",
-        "recommended": "Nilai Terbaik",
-        "lifetime": {
-            "name": "Paket Seumur Hidup",
-            "description": "Bangun portofolio Anda sekali dan simpan online selamanya.",
-            "period": "bayar sekali"
-        },
-        "cta": "Buka Akses Seumur Hidup",
-        "whatsIncluded": "Apa yang termasuk",
-        "noFees": "Tanpa langganan • Tanpa biaya bulanan • Milik Anda selamanya",
-        "features": [
-            "Akses seumur hidup — satu kali pembayaran",
-            "Situs web portofolio profesional",
-            "Generator CV bawaan",
-            "Subdomain portofolio khusus",
-            "Dioptimalkan untuk SEO dan visibilitas",
-            "Berbagai tema modern",
-            "Semua pembaruan mendatang termasuk",
-            "Dukungan pelanggan prioritas"
-        ]
-    },
-    "cta": {
-        "title": "Siap Menampilkan Bakat Anda?",
-        "subtitle": "Bergabunglah dengan ribuan kreator yang membangun portofolio impian mereka hari ini",
-        "button": "Buat Portofolio Anda"
-    },
-    "footer": {
-        "rights": "Hak cipta dilindungi undang-undang."
+  "navbar": {
+    "features": "Fitur",
+    "showcase": "Pameran",
+    "pricing": "Harga",
+    "auth": {
+      "signIn": "Masuk",
+      "signInWithGoogle": "Masuk dengan Google",
+      "getStarted": "Mulai",
+      "updateProfile": "Perbarui Profil",
+      "businessLinks": "Tautan Bisnis",
+      "support": "Dukungan",
+      "signOut": "Keluar",
+      "customDomain": "Domain Kustom",
+      "payment": "Pembayaran",
+      "register": "Daftar"
     }
+  },
+  "hero": {
+    "title_part1": "Website Portofolio",
+    "title_part2": "Profesional Anda",
+    "description": "Bangun website portofolio profesional Anda dalam hitungan menit, tanpa keahlian coding atau desain. Pilih template siap pakai, tambahkan proyek kuliah, magang, keahlian, dan prestasi dengan unduhan CV PDF langsung serta kode QR.",
+    "free_trial": "Coba gratis 7 hari",
+    "start_building": "Mulai Membangun",
+    "watch_demo": "Tonton Demo",
+    "lifetime_offer": "Setelahnya $19 sekali bayar • Tanpa langganan"
+  },
+  "features": {
+    "title": "Mengapa memilih myliosite",
+    "subtitle": "Buat portofolio profesional, pamerkan keahlian Anda, dan tampil menonjol di depan perekrut, semua tanpa coding.",
+    "items": [
+      {
+        "title": "42 Template Siap Pakai",
+        "description": "Pilih template modern dengan beragam warna lalu isi data Anda, tanpa perlu coding atau desain."
+      },
+      {
+        "title": "Link Website Nama Anda",
+        "description": "Dapatkan link pribadi dengan nama Anda seperti <strong>yourname.mylio.site</strong> secara instan."
+      },
+      {
+        "title": "Unduh CV PDF Langsung",
+        "description": "Pengunjung dan rekruter dapat mengunduh CV PDF Anda langsung dari portofolio dengan satu klik."
+      },
+      {
+        "title": "Kode QR untuk CV Anda",
+        "description": "Buat kode QR website Anda dan tambahkan langsung ke CV atau kartu nama."
+      },
+      {
+        "title": "Mudah Dibagikan di Mana Saja",
+        "description": "Tambahkan link ke profil LinkedIn, bio Instagram, serta lamaran kerja dan magang dengan mudah."
+      },
+      {
+        "title": "Semua Prestasi di Satu Tempat",
+        "description": "Tampilkan proyek kuliah, magang, pengalaman kerja, keahlian, dan sertifikat di satu situs cepat & SEO-friendly."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Satu Pembayaran. Portofolio Seumur Hidup.",
+    "subtitle": "Buat portofolio profesional Anda, buat CV Anda, dan tetap online selamanya, tanpa langganan atau biaya berulang.",
+    "recommended": "Nilai Terbaik",
+    "lifetime": {
+      "name": "Paket Seumur Hidup",
+      "description": "Bangun portofolio Anda sekali dan simpan online selamanya.",
+      "period": "bayar sekali"
+    },
+    "cta": "Buka Akses Seumur Hidup",
+    "whatsIncluded": "Apa yang termasuk",
+    "noFees": "Tanpa langganan • Tanpa biaya bulanan • Milik Anda selamanya",
+    "features": [
+      "42 template profesional × 14 warna tiap template",
+      "8 template CV PDF (ATS + desain kreatif)",
+      "Tautan pribadi dengan nama Anda (namaanda.mylio.site)",
+      "Kode QR siap unduh instan untuk CV Anda",
+      "Dukungan 18 bahasa tampilan global",
+      "Edit, ganti tema & atur urutan tanpa batas",
+      "Semua tautan sosial & bisnis di satu tempat",
+      "Dioptimalkan SEO agar mudah ditemukan di Google",
+      "Bayar sekali saja, tanpa langganan bulanan",
+      "Semua template baru, pembaruan & dukungan prioritas"
+    ]
+  },
+  "cta": {
+    "title": "Siap Meluncurkan Portofolio Profesional Anda?",
+    "subtitle": "Bergabunglah dengan para profesional yang menampilkan karier dan proyek mereka secara online",
+    "button": "Buat Portofolio Profesional"
+  },
+  "footer": {
+    "rights": "Hak cipta dilindungi undang-undang."
+  }
 }

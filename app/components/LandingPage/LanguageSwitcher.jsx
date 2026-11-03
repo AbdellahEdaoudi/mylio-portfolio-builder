@@ -67,11 +67,11 @@ export default function LanguageSwitcher() {
             <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="flex items-center gap-2 p-3 rounded-full border border-purple-500/30 hover:bg-slate-800 transition-colors bg-slate-900/50 backdrop-blur-sm"
+                className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-full border border-purple-500/30 hover:bg-slate-800 transition-colors bg-slate-900/50 backdrop-blur-sm"
                 aria-label="Select Language"
             >
                 <span className={`fi fi-${currentFlag} rounded-sm`} />
-                <span className="uppercase text-sm font-semibold text-white ">{currentLang}</span>
+                <span className="uppercase text-xs sm:text-sm font-semibold text-white">{currentLang}</span>
             </button>
 
             {isOpen && (
